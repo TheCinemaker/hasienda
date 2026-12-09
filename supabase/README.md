@@ -11,9 +11,13 @@ Never use another client's project for this.
    (about 25 USD/month) so that booking requests are never lost to a paused database.
 
 ## 2. Create the tables and rules
-Open **SQL Editor**, paste the whole file `migrations/20261209_booking_admin.sql`, press **Run**.
-It creates the rooms, the bookings table, the double-booking protection, the access rules, the one safe door for the
-website (`submit_booking_request`) and switches live updates on.
+Open **SQL Editor** and run the files in `migrations/` in this exact order (paste the whole file, press **Run**):
+
+1. `migrations/20261209_booking_admin.sql` — rooms, staff, bookings table, double-booking protection, RLS access rules, `submit_booking_request`, and realtime updates.
+2. `migrations/20261209b_availability.sql` — read-only `room_availability` and `full_nights` functions for the public website.
+3. `migrations/20261210_confirmation_sent.sql` — `confirmation_sent_at` column so confirmation e-mails are never sent twice.
+4. `migrations/20261210_require_email.sql` — requires a valid guest e-mail in `submit_booking_request`.
+5. `migrations/20261211_booking_messages.sql` — `booking_messages` table, RLS, and realtime for the two-way inbox.
 
 ## 3. Reception login
 1. **Authentication → Providers → Email:** keep email login on; turn **"Allow new users to sign up" OFF**

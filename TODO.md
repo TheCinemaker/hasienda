@@ -3,7 +3,7 @@
 ## Design-referenciák
 - Atlantis The Palm: teljes képernyős képes szekciók, középre igazított felirat, körvonalas gomb, oldalsó pöttyök
 - The Mora Zanzibar: foglalósáv a hero alján, vonalas SVG ikonos gyorsgombok, helyi idő
-- Hátra: hőmérséklet (időjárás API), tényleges szabad-szoba ellenőrzés a foglalósávban
+- Hátra: hőmérséklet (időjárás API)
 
 ## Fázisok
 1. **Bemutatkozó oldal** (statikus, 7 nyelv, RTL az arabhoz) – Cloudflare Pages
@@ -108,7 +108,8 @@
 - [ ] Recepciós belépés létrehozása + staff lista (README 3. lépés), regisztráció kikapcsolása
 - [ ] Domain él -> seo.indexable = true; Search Console; Lighthouse
 - [ ] Jogi oldal: tulajdonos neve, utcai cím (megerősítés); a "Bejegyezve" dátum kivehető
-- [ ] Később: szabad napok a weboldalon, e-mail értesítés a vendégnek, QR + recepciós beolvasás
+- [x] Szabad napok / élő szobafoglaltság a weboldalon (2026-12-09)
+- [ ] Később: e-mail értesítés a vendégnek, QR + recepciós beolvasás
 
 ## Később (2026-12-09)
 - [ ] **Szoba-galéria:** minden szobához saját fotógaléria (szobánként több kép). Előfeltétel: a tulaj belső fotói szobánként, és hogy melyik fotó melyik szobanévhez (Kleopátra, Diana, II. Erzsébet, Hatsepszut) tartozik. A galéria a mostani szoba-modalra épüljön.
