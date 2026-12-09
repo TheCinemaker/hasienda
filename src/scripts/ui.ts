@@ -268,7 +268,15 @@ const onScroll = () => {
   for (const media of mediaEls) {
     const panel = media.parentElement as HTMLElement;
     const r = panel.getBoundingClientRect();
-    if (r.bottom < -120 || r.top > vh + 120) continue;
+    if (r.bottom < -120 || r.top > vh + 120) {
+      // off screen: release the GPU layer so only the visible photos hold video memory
+      if (media.style.willChange) {
+        media.style.willChange = '';
+        media.style.transform = '';
+      }
+      continue;
+    }
+    if (!media.style.willChange) media.style.willChange = 'transform';
     const p = (r.top + r.height / 2 - vh / 2) / vh; // roughly -1..1
     const ty = (-p * r.height * amp).toFixed(2);
     const scale = (1 + Math.min(Math.abs(p), 1) * scaleAmp).toFixed(4);

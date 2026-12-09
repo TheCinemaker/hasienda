@@ -180,8 +180,6 @@ html[dir='rtl'] .progress {
 
 .site-header.solid {
   background-color: rgba(14, 11, 9, 0.97);
-  backdrop-filter: blur(18px) saturate(135%);
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
   border-bottom-color: rgba(212, 176, 117, 0.26);
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.36);
 }
@@ -641,7 +639,8 @@ html[dir='rtl'] .dot-label {
 .panel-media {
   position: absolute;
   inset: -11% 0;
-  will-change: transform;
+  /* no permanent will-change: ui.ts promotes only the sections near the screen, otherwise every
+     full-screen photo is its own Retina-sized GPU layer and Chrome drops tiles (flicker, half-drawn images) */
   pointer-events: none;
 }
 
