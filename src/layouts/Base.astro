@@ -14,7 +14,7 @@ import '@fontsource/ibm-plex-sans-arabic/500.css';
 import 'flatpickr/dist/flatpickr.min.css';
 import '../styles/global.css';
 import { allLocales, available, t, type Locale } from '../i18n';
-import { contact, coordsDisplay } from '../i18n/site';
+import { contact, coordsDisplay, backend } from '../i18n/site';
 import Seo from '../components/Seo.astro';
 import Footer from '../components/Footer.astro';
 
@@ -29,6 +29,7 @@ const dir = allLocales[lang].dir;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <Seo lang={lang} />
+    {backend.url && <link rel="preconnect" href={backend.url} crossorigin />}
     <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body>
@@ -36,7 +37,7 @@ const dir = allLocales[lang].dir;
     <div class="curtain" id="curtain" aria-hidden="true"><img src="/images/opt/logo-192.png" alt="" width="72" height="72" /></div>
     <header class="site-header" id="top">
       <div class="header-left">
-        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">
+        <button class="menu-btn" id="menu-btn" aria-label={d.nav.menu} aria-expanded="false" aria-controls="menu">
           <svg class="menu-icon" viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
             <path d="M0 1h28M0 11h18"/>
           </svg>
@@ -49,10 +50,10 @@ const dir = allLocales[lang].dir;
         </nav>
       </div>
 
-      <a class="brand" href={`/${lang}/`} aria-label="Aurora Hacienda Zanzibar">
+      <a class="brand" href={`/${lang}/`}>
         <img src="/images/opt/logo-192.png" alt="" class="brand-seal" width="44" height="44" />
         <span class="brand-text">
-          <span class="brand-main">Aurora</span>
+          <span class="brand-main">Aurora</span>{' '}
           <span class="brand-sub">Hacienda Zanzibar</span>
         </span>
       </a>
@@ -63,7 +64,7 @@ const dir = allLocales[lang].dir;
           <a href="#nungwi">{d.nav.place}</a>
         </nav>
         <details class="lang-switch" id="lang-switch">
-          <summary aria-label={d.nav.language} title={d.nav.language}>
+          <summary aria-label={`${lang.toUpperCase()} – ${d.nav.language}`} title={d.nav.language}>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>
             <span>{lang.toUpperCase()}</span>
           </summary>

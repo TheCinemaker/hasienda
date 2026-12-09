@@ -144,8 +144,15 @@ const hideSheet = (sheet: Sheet) => {
   sheet.inert = true;
 };
 
+// pictures inside closed sheets / the gallery wait for data-src until first opened (keeps the first load light)
+const loadDeferred = (root: Element) =>
+  root.querySelectorAll<HTMLImageElement>('img[data-src]:not([src])').forEach((img) => {
+    if (!img.dataset.srcset) img.src = img.dataset.src!;
+  });
+
 function openSheet(sheet: Sheet | null, trigger?: HTMLElement | null) {
   if (!sheet || sheet.classList.contains('open')) return;
+  loadDeferred(sheet);
   const other = openedSheet();
   returnTo = other && sheet === infoModal ? other : null;
   if (other) hideSheet(other);
@@ -358,7 +365,7 @@ if (reduce) {
   const ro = new IntersectionObserver(
     (es) =>
       es.forEach((e) => {
-        if (!e.isIntersecting) e.target.classList.remove('in');
+        if (!e.isIntersecting) e.target.classList.remove('in', 'in-early');
         else if (e.intersectionRatio >= 0.16) show(e.target);
       }),
     { threshold: [0, 0.16] }
@@ -437,6 +444,7 @@ if (galleryEl) {
     galleryEl.classList.add('open');
     galleryEl.setAttribute('aria-hidden', 'false');
     galleryEl.inert = false;
+    loadDeferred(galleryEl);
     document.body.classList.add('lock');
     setHeaderHidden(true);
     lenis?.stop();

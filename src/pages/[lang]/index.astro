@@ -59,6 +59,7 @@ const amenityIcons = [
         <h1><span class="sr-only">{d.hero.context}: </span>{d.hero.title}</h1>
         <p class="lead">{d.hero.text}</p>
       </div>
+      <script is:inline>/* hero text fades in right after first paint, not after the main script */requestAnimationFrame(function(){requestAnimationFrame(function(){var t=document.querySelector('#top-panel .panel-text');t&&t.classList.add('in-early')})})</script>
       <div class="dock">
         <nav class="quick" aria-label={d.nav.quick}>
           <a href="#rooms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2.5A2.5 2.5 0 0 0 18.5 9H11v5M6.5 11.5a1.5 1.5 0 1 0 0-.01"/></svg>{d.nav.stay}</a>
@@ -341,7 +342,7 @@ const amenityIcons = [
         <div class="sheet-panel" id="tab-breakfast" role="tabpanel">
           <p class="sheet-sub">{d.dining.menus.breakfast.subtitle}</p>
           <a class="menu-card" href="/images/menu/breakfast.jpg" target="_blank" rel="noopener">
-            <img src="/images/menu/breakfast.jpg" alt={d.dining.menus.breakfast.title} width="765" height="1024" loading="lazy" />
+            <img data-src="/images/menu/breakfast.jpg" alt={d.dining.menus.breakfast.title} width="765" height="1024" />
             <span>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>
               {d.dining.cardOpen}
@@ -567,7 +568,7 @@ const amenityIcons = [
       <div class="gallery-thumbs">
         {roomGallery.map((g, i) => (
           <button type="button" data-gallery-go={i} aria-label={`${d.rooms.photos} ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'}>
-            <img src={optUrl(g.name, 'thumb')} alt="" width="120" height="75" loading="lazy" />
+            <img data-src={optUrl(g.name, 'thumb')} alt="" width="120" height="75" />
           </button>
         ))}
       </div>

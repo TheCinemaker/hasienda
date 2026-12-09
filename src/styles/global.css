@@ -1771,7 +1771,7 @@ form .note {
 }
 
 .credit {
-  opacity: 0.64;
+  opacity: 0.86;
   font-size: 0.82rem;
   margin: 0;
 }
@@ -1815,7 +1815,8 @@ form .note {
   transition-delay: calc(var(--c, 1) * 110ms + 280ms);
 }
 
-.js .reveal.in> :not(h1):not(h2) {
+.js .reveal.in> :not(h1):not(h2),
+.js .reveal.in-early> :not(h1):not(h2) {
   opacity: 1;
   transform: none;
 }
