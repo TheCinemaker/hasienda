@@ -214,6 +214,8 @@ export const hu: Dict = {
   book: {
     chooseWhatsapp: "Válassz WhatsApp-számot",
     stayNote: "Nincs minimum tartózkodás. Lemondás WhatsAppon.",
+    payNote: "Foglaláskor nem kell fizetni – a szálláson fizetsz.",
+    payShort: "Nincs előleg · Fizetés a szálláson",
     flight: "Járat száma és érkezési idő (nem kötelező)",
     consent: "A kérés elküldésekor a foglalási rendszerünkben is elmentjük, hogy a recepció válaszolhasson.",
     infoBtn: "Vízum, biztosítás, repjegy",

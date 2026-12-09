@@ -214,6 +214,8 @@ export const es: Dict = {
   book: {
     chooseWhatsapp: "Elige un número de WhatsApp",
     stayNote: "Sin estancia mínima. Para cancelar, escríbenos por WhatsApp.",
+    payNote: "No pagas nada al reservar: pagas en el hotel.",
+    payShort: "Sin prepago · Pago en el hotel",
     flight: "Número de vuelo y hora de llegada (opcional)",
     consent: "Al enviar tu solicitud, también la guardamos en nuestro sistema de reservas para que la recepción pueda responderte.",
     infoBtn: "Visado, seguro y vuelos",

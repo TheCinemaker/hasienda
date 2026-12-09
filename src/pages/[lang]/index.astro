@@ -72,6 +72,8 @@ const amenityIcons = [
           <button type="submit"><span>{d.hero.check}</span></button>
         </form>
         <div class="hero-meta">
+          <p class="pay-short"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg>{d.book.payShort}</p>
+          <span class="meta-sep" aria-hidden="true">·</span>
           <p class="clock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{d.hero.time} <time id="clock"></time></p>
           <span class="meta-sep" aria-hidden="true">·</span>
           <p class="hero-coords"><bdi dir="ltr">{coordsDisplay}</bdi></p>
@@ -289,7 +291,7 @@ const amenityIcons = [
         <span class="chapter-num" aria-hidden="true">07</span>
         <p class="eyebrow">{d.book.eyebrow}</p>
         <h2>{d.book.title}</h2>
-        <p>{d.book.rateNote}</p>
+        <p>{d.book.rateNote}<br />{d.book.payNote}</p>
         <a class="btn btn--gold" href="#book"><span>{d.hero.cta}</span></a>
       </div>
     </section>
@@ -561,6 +563,7 @@ const amenityIcons = [
         </div>
 
         <form id="book-form" data-guest-language={new Intl.DisplayNames(['en'], { type: 'language' }).of(lang)} data-email={contact.emailHref} data-backend-url={backend.url} data-backend-key={backend.anonKey} data-msg-dates={d.book.needDates} data-msg-failed={d.book.requestFailed} data-msg-sending={d.book.sending} novalidate>
+          <p class="pay-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg><span>{d.book.payNote}</span></p>
           <label>{d.book.name}<input name="name" autocomplete="name" required /></label>
           <label>{d.book.email}<input name="email" type="email" autocomplete="email" required /></label>
           <div class="row">
@@ -582,6 +585,7 @@ const amenityIcons = [
           <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
           <h3>{d.book.requestSent}</h3>
           <p>{d.book.requestSentBody} <strong id="done-code" dir="ltr"></strong></p>
+          <p>{d.book.payNote}</p>
         </div>
       </div>
 

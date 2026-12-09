@@ -246,6 +246,8 @@ export const en = {
   book: {
     chooseWhatsapp: "Choose a WhatsApp number",
     stayNote: "No minimum stay. To cancel, message us on WhatsApp.",
+    payNote: "No payment needed when booking – you pay at the hotel.",
+    payShort: "No prepayment · Pay at the hotel",
     flight: "Flight number and arrival time (optional)",
     consent: "When you send your request, we also save it in our booking system so reception can answer you.",
     infoBtn: "Visa, insurance and flights",
