@@ -79,7 +79,8 @@
 
 ## SEO (2026-11-27)
 - [x] Canonical, hreflang, Open Graph, Twitter, JSON-LD (Hotel), sitemap.xml, robots.txt, képleírások 8 nyelven, WebP képek, 404
-- [ ] ÉLESÍTÉS: saját domain a Netlify-on elsődlegesre → src/i18n/site.ts seo.indexable = true → push
+- [x] ÉLESÍTÉS: saját domain él, seo.indexable = true (2026-12-09)
+- [x] Megosztási kép: tervezett public/og.jpg (hero fotó + pecsét + név), újrarajzolás: node scripts/make-og.mjs (helyi Chrome kell); Facebook Sharing Debuggerben újra beolvastatni
 - [ ] Google Search Console: tulajdon igazolása (seo.googleSiteVerification), sitemap beküldése; Bing Webmaster
 - [ ] Google Business Profile link a tulajtól (seo.googleBusinessUrl); a profilban ugyanaz a név, cím, telefon, weboldal
 - Figyelem: Nungwiban működik egy másik "Aurora Hotel Nungwi" - mindenhol a teljes név: Aurora Hacienda Zanzibar

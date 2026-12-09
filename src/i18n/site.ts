@@ -53,7 +53,7 @@ export const partners = {
 // Search engines. At launch (own domain connected) set indexable to true: that one switch
 // removes noindex and opens robots.txt with the sitemap.
 export const seo: { indexable: boolean; googleBusinessUrl: string; googleSiteVerification: string; bingSiteVerification: string; profiles: string[] } = {
-  indexable: false,
+  indexable: true,
   googleBusinessUrl: '', // the hotel's Google Business Profile / Maps link
   googleSiteVerification: '', // code from Google Search Console (HTML tag method)
   bingSiteVerification: '', // code from Bing Webmaster Tools (meta tag method)

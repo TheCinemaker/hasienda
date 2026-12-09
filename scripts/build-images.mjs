@@ -1,5 +1,5 @@
-// Runs before every build: makes light WebP versions of the photos (same picture, only resized and re-encoded),
-// the social sharing image and the icons. The originals in public/images/ stay untouched.
+// Runs before every build: makes light WebP versions of the photos (same picture, only resized and re-encoded)
+// and the icons. The originals in public/images/ stay untouched.
 import sharp from 'sharp';
 import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 
@@ -20,7 +20,7 @@ for (const file of readdirSync(SRC).filter((f) => f.endsWith('.jpg'))) {
 }
 writeFileSync('src/generated/images.json', JSON.stringify(manifest, null, 2));
 
-await sharp(`${SRC}/hero.jpg`).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 84, mozjpeg: true }).toFile('public/og.jpg');
+// the sharing image public/og.jpg is designed separately and committed: node scripts/make-og.mjs
 const logo = `${SRC}/logo-seal.png`;
 for (const [file, size] of [['images/opt/logo-192.png', 192], ['icon-192.png', 192], ['icon-512.png', 512], ['apple-touch-icon.png', 180]]) {
   await sharp(logo).resize(size, size).png({ compressionLevel: 9, palette: true }).toFile(`public/${file}`);
