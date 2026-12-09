@@ -115,6 +115,8 @@ export function initDatePickers() {
 }
 
 /* ---------- "is there a room?" note in the booking sheet ---------- */
+const GUESTS_PER_ROOM = 3; // every room takes 2-3 guests (owner, 2026-12-09)
+
 function initAvailabilityNote() {
   const note = document.getElementById('avail');
   if (!bookForm || !note || !backendUrl) return;
@@ -124,7 +126,9 @@ function initAvailabilityNote() {
   const update = async () => {
     const arrival = fields.arrival.value as string;
     const departure = fields.departure.value as string;
-    const key = `${arrival}|${departure}`;
+    const guests = Math.max(1, Number(fields.guests?.value) || 2);
+    const roomsNeeded = Math.ceil(guests / GUESTS_PER_ROOM);
+    const key = `${arrival}|${departure}|${guests}`;
     if (key === asked) return;
     asked = key;
     if (!arrival || !departure || departure <= arrival) {
@@ -139,8 +143,9 @@ function initAvailabilityNote() {
       delete bookForm.dataset.full;
       return;
     }
-    const none = free < 1;
-    note.textContent = (none ? note.dataset.none : note.dataset.ok) || '';
+    const none = free < roomsNeeded;
+    const text = free < 1 ? note.dataset.none : none ? note.dataset.few : note.dataset.ok;
+    note.textContent = (text || '').replace('{max}', String(free * GUESTS_PER_ROOM));
     note.classList.toggle('is-none', none);
     note.hidden = false;
     if (none) bookForm.dataset.full = '1';
@@ -149,7 +154,7 @@ function initAvailabilityNote() {
 
   bookForm.addEventListener('change', (e) => {
     const name = (e.target as HTMLInputElement).name;
-    if (name === 'arrival' || name === 'departure') void update();
+    if (name === 'arrival' || name === 'departure' || name === 'guests') void update();
   });
   // filled in from the hero bar or a shared link: check as soon as the sheet opens
   new MutationObserver(() => void update()).observe(document.getElementById('book-modal')!, { attributes: true, attributeFilter: ['class'] });

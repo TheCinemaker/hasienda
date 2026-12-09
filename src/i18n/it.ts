@@ -224,6 +224,7 @@ export const it: Dict = {
     payShort: "Nessun anticipo · Pagamento in hotel",
     availOk: "Buone notizie: per queste date abbiamo una camera libera.",
     availNone: "Purtroppo per questo periodo non abbiamo camere libere. Scegli altre date o scrivici su WhatsApp: forse possiamo aiutarti.",
+    availFew: "Per queste date non abbiamo abbastanza camere libere per così tanti ospiti: c'è posto per un massimo di {max} persone (max. 3 per camera). Prova con meno ospiti o altre date, oppure scrivici su WhatsApp.",
     flight: "Numero del volo e orario di arrivo (facoltativo)",
     consent: "Quando invii la richiesta, la salviamo anche nel nostro sistema di prenotazione, così la reception può risponderti.",
     infoBtn: "Visto, assicurazione, voli",

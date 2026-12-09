@@ -256,6 +256,7 @@ export const en = {
     payShort: "No prepayment · Pay at the hotel",
     availOk: "Good news – we have a free room for these dates.",
     availNone: "Sorry, we have no room free for the whole of these dates. Please choose other dates, or message us on WhatsApp – we may be able to help.",
+    availFew: "For these dates we don't have enough free rooms for this many guests: up to {max} guests fit (max. 3 per room). Try fewer guests or other dates, or message us on WhatsApp.",
     flight: "Flight number and arrival time (optional)",
     consent: "When you send your request, we also save it in our booking system so reception can answer you.",
     infoBtn: "Visa, insurance and flights",

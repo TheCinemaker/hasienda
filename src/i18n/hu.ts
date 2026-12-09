@@ -224,6 +224,7 @@ export const hu: Dict = {
     payShort: "Nincs előleg · Fizetés a szálláson",
     availOk: "Jó hír: ezekre a napokra van szabad szobánk.",
     availNone: "Sajnos erre az időszakra nincs szabad szobánk. Válassz más dátumot, vagy írj nekünk WhatsAppon – hátha tudunk segíteni.",
+    availFew: "Erre az időszakra nincs elég szabad szobánk ennyi vendégnek: legfeljebb {max} fő fér el (szobánként max. 3 fő). Próbáld kevesebb fővel vagy más dátummal, vagy írj nekünk WhatsAppon.",
     flight: "Járat száma és érkezési idő (nem kötelező)",
     consent: "A kérés elküldésekor a foglalási rendszerünkben is elmentjük, hogy a recepció válaszolhasson.",
     infoBtn: "Vízum, biztosítás, repjegy",
