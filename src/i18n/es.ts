@@ -216,6 +216,8 @@ export const es: Dict = {
     stayNote: "Sin estancia mínima. Para cancelar, escríbenos por WhatsApp.",
     payNote: "No pagas nada al reservar: pagas en el hotel.",
     payShort: "Sin prepago · Pago en el hotel",
+    availOk: "Buenas noticias: tenemos una habitación libre para estas fechas.",
+    availNone: "Lo sentimos, no tenemos habitaciones libres para todo este periodo. Elige otras fechas o escríbenos por WhatsApp: quizá podamos ayudarte.",
     flight: "Número de vuelo y hora de llegada (opcional)",
     consent: "Al enviar tu solicitud, también la guardamos en nuestro sistema de reservas para que la recepción pueda responderte.",
     infoBtn: "Visado, seguro y vuelos",

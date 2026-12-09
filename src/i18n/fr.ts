@@ -216,6 +216,8 @@ export const fr: Dict = {
     stayNote: "Aucune durée minimale de séjour. Annulation par WhatsApp.",
     payNote: "Aucun paiement à la réservation – vous réglez directement à l'hôtel.",
     payShort: "Sans prépaiement · Paiement à l'hôtel",
+    availOk: "Bonne nouvelle : nous avons une chambre libre pour ces dates.",
+    availNone: "Désolés, aucune chambre n'est libre pour toute cette période. Choisissez d'autres dates ou écrivez-nous sur WhatsApp – nous trouverons peut-être une solution.",
     flight: "Numéro de vol et heure d’arrivée (facultatif)",
     consent: "Lorsque vous envoyez votre demande, nous l’enregistrons aussi dans notre système de réservation afin que la réception puisse vous répondre.",
     infoBtn: "Visa, assurance, vols",

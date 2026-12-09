@@ -570,6 +570,7 @@ const amenityIcons = [
             <label>{d.book.arrival}<input name="arrival" type="date" placeholder={d.book.datePlaceholder} required /></label>
             <label>{d.book.departure}<input name="departure" type="date" placeholder={d.book.datePlaceholder} required /></label>
           </div>
+          <p class="avail" id="avail" role="status" aria-live="polite" data-ok={d.book.availOk} data-none={d.book.availNone} hidden></p>
           <label>{d.book.guests}<input name="guests" type="number" min="1" max="12" value="2" required /></label>
           <label class="check-row">
             <input type="checkbox" name="transfer" />
@@ -709,6 +710,7 @@ const amenityIcons = [
     const bookModal = document.getElementById('book-modal');
     const submitRequest = async () => {
       if (invalid(true) || submitBtn.disabled) return;
+      if (bf.dataset.full === '1') { document.getElementById('avail')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; } // no room: WhatsApp / e-mail still work
       const label = submitBtn.firstElementChild, original = label.textContent;
       submitBtn.disabled = true; label.textContent = bf.dataset.msgSending;
       const res = await postRequest();

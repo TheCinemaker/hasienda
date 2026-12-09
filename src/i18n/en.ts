@@ -248,6 +248,8 @@ export const en = {
     stayNote: "No minimum stay. To cancel, message us on WhatsApp.",
     payNote: "No payment needed when booking – you pay at the hotel.",
     payShort: "No prepayment · Pay at the hotel",
+    availOk: "Good news – we have a free room for these dates.",
+    availNone: "Sorry, we have no room free for the whole of these dates. Please choose other dates, or message us on WhatsApp – we may be able to help.",
     flight: "Flight number and arrival time (optional)",
     consent: "When you send your request, we also save it in our booking system so reception can answer you.",
     infoBtn: "Visa, insurance and flights",
