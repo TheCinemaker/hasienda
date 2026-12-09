@@ -1,0 +1,41 @@
+---
+import Page from '../../layouts/Page.astro';
+import { available, t, type Locale } from '../../i18n';
+import { partners, travelLinks } from '../../i18n/site';
+
+export function getStaticPaths() {
+  return available.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Locale;
+const d = t(lang);
+const I = d.info;
+const urlOf = (key: string) => (key === 'flights' ? partners.flights : key === 'esim' ? partners.esim : key === 'travelInsurance' ? partners.travelInsurance : (travelLinks.official as Record<string, string>)[key]);
+const sectionLinks: Record<number, string[]> = { 0: ['visa'], 1: ['insurance', 'travelInsurance'], 2: ['flights', 'esim'] };
+const sources = ['entry', 'health'];
+---
+<Page lang={lang} page="travel-info">
+  <h1>{I.title}</h1>
+  <p class="doc-lead">{I.intro}</p>
+
+  {I.sections.map((sec, i) => (
+    <section class="doc-section">
+      <h2>{sec.title}</h2>
+      <ul class="doc-list">{sec.items.map((item) => <li>{item}</li>)}</ul>
+      {sectionLinks[i] && (
+        <p class="doc-actions">
+          {sectionLinks[i].filter((k) => urlOf(k)).map((k) => (
+            <a href={urlOf(k)} target="_blank" rel={partners.affiliate && !urlOf(k).includes('.go.tz') ? 'noopener sponsored' : 'noopener'}>{I.links[k as keyof typeof I.links]}</a>
+          ))}
+        </p>
+      )}
+    </section>
+  ))}
+
+  <h2>{I.sources}</h2>
+  <ul class="doc-list">
+    {sources.map((k) => <li><a href={urlOf(k)} target="_blank" rel="noopener">{I.links[k as keyof typeof I.links]}</a></li>)}
+  </ul>
+  {partners.affiliate && <p class="doc-meta">{I.disclosure}</p>}
+  <p class="doc-meta">{I.checked}</p>
+  <p class="doc-cta"><a class="btn btn--gold" href={`/${lang}/#book`}><span>{d.hero.cta}</span></a> <a class="doc-back" href={`/${lang}/`}>{d.legal.back}</a></p>
+</Page>

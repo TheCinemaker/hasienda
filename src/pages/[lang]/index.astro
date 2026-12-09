@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import { available, t, type Locale } from '../../i18n';
-import { contact, coordsDisplay, mapUrl, partners } from '../../i18n/site';
+import { backend, contact, coordsDisplay, mapUrl, partners } from '../../i18n/site';
 
 export function getStaticPaths() {
   return available.map((lang) => ({ params: { lang } }));
@@ -550,10 +550,6 @@ const amenityIcons = [
               <span><bdi dir="ltr">{w.display}</bdi></span>
             </a>
           ))}
-          <a href={contact.phoneHref} aria-label={contact.phoneDisplay}>
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.8 2.1z"/></svg>
-            <span><bdi dir="ltr">{contact.phoneDisplay}</bdi></span>
-          </a>
           <a href={contact.emailHref} title={contact.email}>
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>
             <span>{d.book.emailLabel}</span>
@@ -564,7 +560,7 @@ const amenityIcons = [
         </a>
         </div>
 
-        <form id="book-form" data-guest-language={new Intl.DisplayNames(['en'], { type: 'language' }).of(lang)} data-email={contact.emailHref} novalidate>
+        <form id="book-form" data-guest-language={new Intl.DisplayNames(['en'], { type: 'language' }).of(lang)} data-email={contact.emailHref} data-backend-url={backend.url} data-backend-key={backend.anonKey} novalidate>
           <label>{d.book.name}<input name="name" autocomplete="name" required /></label>
           <label>{d.book.email}<input name="email" type="email" autocomplete="email" required /></label>
           <div class="row">
@@ -576,8 +572,11 @@ const amenityIcons = [
             <input type="checkbox" name="transfer" />
             <span>{d.book.transfer}</span>
           </label>
+          <label class="flight-row" hidden>{d.book.flight}<input name="flight" autocomplete="off" maxlength="200" /></label>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <label>{d.book.message}<textarea name="message" rows="3"></textarea></label>
           <p class="note">{d.book.rateNote} {d.book.stayNote}</p>
+          {backend.url && <p class="note">{d.book.consent} <a href={`/${lang}/legal/`}>{d.footer.legalLink}</a></p>}
         </form>
       </div>
 
@@ -597,7 +596,6 @@ const amenityIcons = [
             <span>{d.dining.back}</span>
           </button>
           <button class="btn btn--gold" type="submit" form="book-form" data-channel="whatsapp"><span>{d.book.sendWhatsapp}</span></button>
-          <button class="btn" type="button" data-channel="phone"><span><bdi dir="ltr">{contact.phoneDisplay}</bdi></span></button>
           <button class="btn" type="button" data-channel="email"><span>{d.book.sendEmail}</span></button>
         </div>
       </div>
@@ -647,34 +645,59 @@ const amenityIcons = [
         departure ? 'Departure: ' + departure : null,
         'Guests: ' + guests,
         'Airport transfer: ' + transfer,
+        bf.elements.transfer.checked && bf.elements.flight.value.trim() ? 'Flight: ' + bf.elements.flight.value.trim() : null,
         message ? 'Notes: ' + message : null,
       ].filter(Boolean);
       return lines.join('\n');
     };
 
+    // save the request in the hotel's booking system (does not delay the chat: opened right after)
+    let lastSaved = '';
+    const saveRequest = () => {
+      const url = bf.dataset.backendUrl, key = bf.dataset.backendKey;
+      const arrival = bf.elements.arrival.value, departure = bf.elements.departure.value;
+      if (!url || !key || !arrival || !departure) return; // the calendar needs both dates
+      const payload = JSON.stringify({
+        p_name: bf.elements.name.value.trim(), p_email: bf.elements.email.value.trim(), p_arrival: arrival, p_departure: departure,
+        p_guests: Number(bf.elements.guests.value) || 2, p_transfer: bf.elements.transfer.checked,
+        p_flight: bf.elements.transfer.checked ? bf.elements.flight.value.trim() : '', p_message: bf.elements.message.value.trim(),
+        p_language: document.documentElement.lang, p_website: bf.elements.website.value,
+      });
+      if (payload === lastSaved) return; // same request sent again (e.g. WhatsApp and then email)
+      lastSaved = payload;
+      fetch(url + '/rest/v1/rpc/submit_booking_request', {
+        method: 'POST', keepalive: true, body: payload,
+        headers: { 'Content-Type': 'application/json', apikey: key, Authorization: 'Bearer ' + key },
+      }).then((r) => { if (!r.ok) lastSaved = ''; }).catch(() => { lastSaved = ''; });
+    };
+    const flightRow = bf.querySelector('.flight-row');
+    const syncFlight = () => { flightRow.hidden = !bf.elements.transfer.checked; };
+    bf.elements.transfer.addEventListener('change', syncFlight);
+
     const waChoice = document.getElementById('wa-choice');
     const dispatchInquiry = (channel, number) => {
-      const nameEl = bf.elements.name;
-      if (!nameEl.value.trim()) {
+      const nameEl = bf.elements.name, emailEl = bf.elements.email;
+      const bad = !nameEl.value.trim() ? nameEl : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(emailEl.value.trim()) ? emailEl : null;
+      if (bad) { // name and a valid e-mail are needed: the confirmation is sent there
         msgEl.hidden = false;
-        nameEl.focus();
+        bad.focus();
         return;
       }
       msgEl.hidden = true;
       const body = buildInquiry();
       if (channel === 'email') {
         const subject = encodeURIComponent('Booking Inquiry — Aurora Hacienda Zanzibar');
+        saveRequest();
         window.location.href = bf.dataset.email + '?subject=' + subject + '&body=' + encodeURIComponent(body);
-      } else if (channel === 'phone') {
-        window.location.href = 'tel:+36303852459';
       } else {
-        // two booking numbers: ask which one, then open the chat
+        // several booking numbers: ask which one, then open the chat
         if (!number) {
           waChoice.hidden = false;
           waChoice.querySelector('button').focus();
           return;
         }
         waChoice.hidden = true;
+        saveRequest();
         window.open(number + '?text=' + encodeURIComponent(body), '_blank', 'noopener');
       }
     };
@@ -687,10 +710,6 @@ const amenityIcons = [
       waChoice.hidden = true;
       dispatchInquiry('email');
     });
-    document.querySelector('#book-modal button[data-channel="phone"]')?.addEventListener('click', () => {
-      waChoice.hidden = true;
-      dispatchInquiry('phone');
-    });
     waChoice.querySelectorAll('[data-wa]').forEach((btn) => btn.addEventListener('click', () => dispatchInquiry('whatsapp', btn.dataset.wa)));
 
     document.querySelectorAll('a[data-request-transfer]').forEach((el) => {
@@ -698,6 +717,7 @@ const amenityIcons = [
         const cb = bf.elements.transfer;
         if (!cb) return;
         cb.checked = true;
+        syncFlight();
         const row = cb.closest('.check-row');
         if (row) {
           row.classList.add('prefilled');

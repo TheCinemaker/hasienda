@@ -96,3 +96,18 @@
 - [ ] Domaines e-mail (később)
 - [ ] Szobafotók (a tulajtól)
 - [ ] Messenger: a szöveg említi, link még nincs
+
+## Hivatalos adatok, SEO, admin (2026-12-09)
+- [x] Hivatalos adatok minden láblécben; jogi + adatvédelmi oldal és utazási tudnivalók oldal (8 nyelv); SEO bővítés; +36 WhatsApp
+- [x] Képhatárok puhítása (szekciók teteje/alja sötétbe oldódik)
+- [x] Admin oldal megépítve és szimulált háttérrel tesztelve: /admin/ (egyszerű, fehér, HU/EN; naptár, új kérések, részletek, vízum/biztosítás pipák, transzfer, kézi foglalás, valós idejű frissítés, ütközésvédelem)
+- [x] Űrlap bekötve (elmenti a kérést; járat mező transzferhez; spamvédelem; hozzájárulási szöveg)
+- [ ] **A hotel saját Supabase projektje** (külön fiók): supabase/README.md lépései, utána url + kulcs a src/i18n/site.ts `backend` részébe -> valós teszt (realtime, belépés)
+- [ ] Az adatvédelmi szöveg és a hozzájárulási mondat csak a háttér bekötésekor kapcsol be (automatikus)
+- [ ] Recepciós belépés létrehozása + staff lista (README 3. lépés), regisztráció kikapcsolása
+- [ ] Domain él -> seo.indexable = true; Search Console; Lighthouse
+- [ ] Jogi oldal: tulajdonos neve, utcai cím (megerősítés); a "Bejegyezve" dátum kivehető
+- [ ] Később: szabad napok a weboldalon, e-mail értesítés a vendégnek, QR + recepciós beolvasás
+
+## Később (2026-12-09)
+- [ ] **Szoba-galéria:** minden szobához saját fotógaléria (szobánként több kép). Előfeltétel: a tulaj belső fotói szobánként, és hogy melyik fotó melyik szobanévhez (Kleopátra, Diana, II. Erzsébet, Hatsepszut) tartozik. A galéria a mostani szoba-modalra épüljön.

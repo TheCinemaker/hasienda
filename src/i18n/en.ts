@@ -246,6 +246,8 @@ export const en = {
   book: {
     chooseWhatsapp: "Choose a WhatsApp number",
     stayNote: "No minimum stay. To cancel, message us on WhatsApp.",
+    flight: "Flight number and arrival time (optional)",
+    consent: "When you send your request, we also save it in our booking system so reception can answer you.",
     infoBtn: "Visa, insurance and flights",
     eyebrow: 'Book',
     title: 'Send a booking request',
@@ -263,7 +265,7 @@ export const en = {
     whatsapp: 'WhatsApp',
     emailLabel: 'Email',
     rateNote: 'Rates: per room / 2 guests / per night, breakfast included.',
-    validationMsg: 'Please enter your name, or contact us directly via WhatsApp or email above.',
+    validationMsg: 'Please enter your name and a valid email address so we can send your booking confirmation, or contact us directly via WhatsApp or email above.',
   },
   alt: {
     hero: "Swimming pool and thatched rooms at Aurora Hacienda in Nungwi",
@@ -277,10 +279,44 @@ export const en = {
     book: "Guest book and lantern",
   },
   notFound: { title: "Page not found", text: "The page you are looking for does not exist.", home: "Back to the home page" },
+  legal: {
+    title: "Legal notice and privacy",
+    metaTitle: "Legal notice and privacy – Aurora Hacienda Zanzibar",
+    metaDescription: "Official business details of Aurora Hacienda in Nungwi, Zanzibar: registration, tax numbers and contact, plus how we handle your data.",
+    businessTitle: "Business details",
+    labels: ["Registered name", "Trading name", "Legal form", "Registered with", "Registration number", "Registered on", "Tax number (TIN)", "Zanzibar tax number (ZTN)", "Address", "Email", "Phone and WhatsApp"],
+    formValue: "Sole proprietorship",
+    registryValue: "Registrar of Firms, Business and Property Registration Agency (BPRA), Zanzibar",
+    privacyStored: "When you send a booking request, the form saves it in our booking system (name, email, dates, number of guests, transfer wish, flight details and message) and then opens WhatsApp or your email app so you can send the same message. Only our reception team can see the saved request. It is stored with our database provider Supabase on servers in Germany.",
+    privacyTitle: "Privacy",
+    privacy: [
+      "This website does not use cookies, analytics or advertising trackers.",
+      "The booking form does not send anything to our website. What you type stays on your device until you choose to send it by WhatsApp or email; it then reaches us through that service and is handled under its terms.",
+      "We use your details only to answer your request and to prepare your stay, and we do not pass them on for advertising.",
+      "Our hosting provider keeps standard technical server logs (such as IP address and time of visit) for security and operation.",
+      "Links to Google Maps, official authorities and partner websites lead to external sites with their own privacy policies.",
+      "To ask what we hold about you, or to have it deleted, write to us by email.",
+    ],
+    siteTitle: "Using this website",
+    site: [
+      "A booking request is not a confirmed booking. Your stay is confirmed only when we reply to you.",
+      "Rates are given individually on request. Information on this website can change, and the travel information links to the official sources.",
+      "The texts and photographs on this website belong to Aurora Hacienda or are used with permission. Please ask before reusing them.",
+    ],
+    updated: "Last updated",
+    back: "Back to the home page",
+  },
+  infoPage: {
+    metaTitle: "Zanzibar visa, insurance and travel tips – Aurora Hacienda",
+    metaDescription: "What you need for Zanzibar: tourist visa, mandatory Zanzibar insurance, health, money and local customs. Checked on 27 November 2026 by Aurora Hacienda, Nungwi.",
+  },
   footer: {
     address: 'Nungwi, Zanzibar, Tanzania',
     rights: 'All rights reserved.',
     credit: 'Designed & built by SA Software',
+    registered: "Registered sole proprietorship, Zanzibar",
+    regLabel: "Reg. no.",
+    legalLink: "Legal notice and privacy",
   },
 };
 export type Dict = typeof en;

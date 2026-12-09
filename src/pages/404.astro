@@ -2,6 +2,7 @@
 import '@fontsource/cormorant-garamond/400.css';
 import '@fontsource/jost/400.css';
 import { allLocales, available, t } from '../i18n';
+import { business } from '../i18n/site';
 const year = new Date().getFullYear();
 ---
 <!doctype html>
@@ -23,7 +24,7 @@ const year = new Date().getFullYear();
           <p>{d.notFound.text}</p>
           <a href={`/${l}/`}>{d.notFound.home}</a>
           <footer>
-            <p>© {year} Aurora Hacienda Zanzibar. {d.footer.rights}</p>
+            <p>© {year} {business.legalName}. {d.footer.rights}</p>
             <p>{d.footer.credit}</p>
           </footer>
         </main>

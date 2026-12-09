@@ -1,0 +1,49 @@
+---
+import Page from '../../layouts/Page.astro';
+import { available, t, type Locale } from '../../i18n';
+import { backend, business, contact } from '../../i18n/site';
+
+export function getStaticPaths() {
+  return available.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Locale;
+const d = t(lang);
+const L = d.legal;
+const date = (iso: string) => new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
+const rows: [string, string, boolean?][] = [
+  [L.labels[0], business.legalName],
+  [L.labels[1], business.tradeName],
+  [L.labels[2], L.formValue],
+  [L.labels[3], L.registryValue],
+  [L.labels[4], business.registrationNumber, true],
+  [L.labels[5], date(business.registeredOn)],
+  [L.labels[6], business.tin, true],
+  [L.labels[7], business.ztn, true],
+  [L.labels[8], d.footer.address],
+];
+---
+<Page lang={lang} page="legal">
+  <h1>{L.title}</h1>
+
+  <h2>{L.businessTitle}</h2>
+  <dl class="doc-facts">
+    {rows.map(([label, value, ltr]) => (
+      <div><dt>{label}</dt><dd>{ltr ? <bdi dir="ltr">{value}</bdi> : value}</dd></div>
+    ))}
+    <div><dt>{L.labels[9]}</dt><dd><a href={contact.emailHref}>{contact.email}</a></dd></div>
+    <div><dt>{L.labels[10]}</dt><dd>
+      {contact.whatsapp.map((w) => ({ href: w.url, text: w.display })).map((c, i) => (
+        <>{i > 0 && ' · '}<a href={c.href} rel="noopener"><bdi dir="ltr">{c.text}</bdi></a></>
+      ))}
+    </dd></div>
+  </dl>
+
+  <h2>{L.privacyTitle}</h2>
+  <ul class="doc-list">{L.privacy.map((p, i) => <li>{i === 1 && backend.url ? L.privacyStored : p}</li>)}</ul>
+
+  <h2>{L.siteTitle}</h2>
+  <ul class="doc-list">{L.site.map((p) => <li>{p}</li>)}</ul>
+
+  <p class="doc-meta">{L.updated}: {date('2026-12-09')}</p>
+  <p><a class="doc-back" href={`/${lang}/`}>{L.back}</a></p>
+</Page>

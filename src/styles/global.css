@@ -2617,3 +2617,85 @@ html[dir='rtl'] #transfer .shade { transform: scaleX(-1); }
 @media (min-width: 861px) { #transfer .panel-img { object-position: 72% 50%; } }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- footer: official registration ---------- */
+.footer-reg { margin: 1.6em auto 0; max-width: 760px; font-size: .78rem; letter-spacing: .04em; line-height: 1.7; color: rgba(244, 236, 224, .7); }
+.footer-legal-link { margin: .5em 0 0; font-size: .82rem; }
+.footer-legal-link a { color: var(--gold-bright); text-underline-offset: 4px; }
+
+/* ---------- plain content pages (legal notice, travel information) ---------- */
+.doc-body { background: var(--obsidian); color: var(--ivory); }
+.doc-header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 14px var(--gutter); border-bottom: 1px solid var(--gold-line); background: rgba(14, 11, 9, .97); position: sticky; top: 0; z-index: 30; }
+.doc-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; justify-self: start; }
+.doc-brand img { width: 38px; height: 38px; }
+.doc-brand span { display: grid; line-height: 1.1; }
+.doc-brand b { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; letter-spacing: .2em; text-transform: uppercase; }
+.doc-brand small { font-size: .5rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+.doc-lang { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; font-size: .74rem; letter-spacing: .1em; }
+.doc-lang a { color: var(--ivory); text-decoration: none; opacity: .65; }
+.doc-lang a[aria-current] { opacity: 1; color: var(--gold-bright); border-bottom: 1px solid currentColor; }
+.doc-book { justify-self: end; padding: 10px 22px; border: 1px solid var(--gold); color: var(--gold-bright); text-decoration: none; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; }
+.doc { max-width: 820px; margin: 0 auto; padding: clamp(36px, 7vw, 84px) var(--gutter) clamp(48px, 8vw, 100px); }
+.doc h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; margin: 0 0 .5em; }
+.doc h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 3.4vw, 2rem); color: var(--gold-bright); margin: 1.8em 0 .5em; padding-top: 1em; border-top: 1px solid var(--gold-line); }
+.doc-lead { font-size: 1.1rem; color: rgba(250, 246, 239, .86); }
+.doc-facts { margin: 0; display: grid; }
+.doc-facts > div { display: grid; grid-template-columns: minmax(150px, 1fr) 2fr; gap: 6px 24px; padding: 12px 0; border-bottom: 1px solid rgba(212, 176, 117, .16); }
+.doc-facts dt { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.doc-facts dd { margin: 0; overflow-wrap: anywhere; }
+.doc a { color: var(--gold-bright); text-underline-offset: 4px; }
+.doc-list { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 10px; color: rgba(250, 246, 239, .9); }
+.doc-list li::marker { color: var(--gold); }
+.doc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+.doc-actions a { padding: 10px 18px; border: 1px solid rgba(212, 176, 117, .55); text-decoration: none; font-size: .84rem; letter-spacing: .06em; }
+.doc-actions a:hover { background: var(--gold-bright); color: var(--obsidian); }
+.doc-meta { font-size: .84rem; color: rgba(250, 246, 239, .6); margin-top: 1.6em; }
+.doc-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 2em; }
+.doc-cta .btn { margin: 0; }
+.doc-back { font-size: .9rem; }
+@media (max-width: 700px) {
+  .doc-header { grid-template-columns: 1fr auto; }
+  .doc-lang { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
+  .doc-facts > div { grid-template-columns: 1fr; }
+}
+html[lang='ar'] .doc-facts dt, html[lang='ar'] .doc-brand b, html[lang='ar'] .doc-lang, html[lang='ar'] .doc-book { letter-spacing: 0; }
+
+/* three WhatsApp numbers */
+.book-modal .direct-contact { grid-template-columns: repeat(3, 1fr); }
+.book-modal .book-info { grid-column: span 2; }
+.wa-choice > div { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 620px) {
+  .book-modal .direct-contact { grid-template-columns: 1fr 1fr; }
+  .book-modal .book-info { grid-column: 1 / -1; }
+  .wa-choice > div { grid-template-columns: 1fr; }
+}
+
+/* ---------- soft seams between the full-screen pictures ---------- */
+/* The top and bottom edge of every section dissolves into the page colour, so the pictures blend
+   into each other instead of being cut off. Static overlay: it does not move with the parallax. */
+.panel::before,
+.panel::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: clamp(110px, 24vh, 300px);
+  z-index: 1;
+  pointer-events: none;
+}
+.panel::before {
+  top: 0;
+  background: linear-gradient(180deg, #0e0b09 0%, rgba(14, 11, 9, 0.88) 14%, rgba(14, 11, 9, 0.62) 34%, rgba(14, 11, 9, 0.3) 58%, rgba(14, 11, 9, 0.1) 80%, rgba(14, 11, 9, 0) 100%);
+}
+.panel::after {
+  bottom: 0;
+  background: linear-gradient(0deg, #0e0b09 0%, rgba(14, 11, 9, 0.88) 14%, rgba(14, 11, 9, 0.62) 34%, rgba(14, 11, 9, 0.3) 58%, rgba(14, 11, 9, 0.1) 80%, rgba(14, 11, 9, 0) 100%);
+}
+.hero::before { display: none; } /* the opening picture starts at the very top, under the header */
+@media (max-width: 860px) {
+  .panel::before, .panel::after { height: clamp(80px, 16vh, 180px); }
+}
+
+/* booking form: flight row (only with transfer) and the honeypot field */
+.flight-row[hidden] { display: none; }
+.book-modal form .flight-row { grid-column: 1 / -1; }
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
