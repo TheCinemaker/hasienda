@@ -268,7 +268,7 @@ export const en = {
     orSendVia: 'or send it via',
     sending: 'Sending…',
     requestSent: 'Thank you – your request has been received.',
-    requestSentBody: 'We will confirm your booking by email shortly. Please check your spam folder if you do not see it. Your reference:',
+    requestSentBody: "We will check availability and reply by email shortly. Your stay is booked only once we confirm it. Please check your spam folder if you do not hear from us. Your reference:",
     requestFailed: 'We could not send your request just now. Please try again, or contact us via WhatsApp or email.',
     needDates: 'Please choose your arrival and departure dates.',
     whatsapp: 'WhatsApp',

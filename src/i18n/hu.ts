@@ -236,7 +236,7 @@ export const hu: Dict = {
     orSendVia: 'vagy küldd el így:',
     sending: 'Küldés…',
     requestSent: 'Köszönjük, megkaptuk a kérésedet.',
-    requestSentBody: 'Hamarosan e-mailben visszaigazoljuk a foglalást. Ha nem érkezik meg, nézd meg a spam mappát is. Hivatkozási számod:',
+    requestSentBody: "Ellenőrizzük, van-e szabad szoba a kért napokra, és hamarosan e-mailben válaszolunk. A foglalás csak a visszaigazolásunkkal végleges. Ha nem érkezik válasz, nézd meg a spam mappát is. Hivatkozási számod:",
     requestFailed: 'Most nem sikerült elküldeni a kérést. Próbáld újra, vagy írj nekünk WhatsAppon vagy e-mailben.',
     needDates: 'Kérjük, add meg az érkezés és a távozás napját.',
     whatsapp: 'WhatsApp',

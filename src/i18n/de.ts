@@ -236,7 +236,7 @@ export const de: Dict = {
     orSendVia: 'oder sende sie per',
     sending: 'Wird gesendet …',
     requestSent: 'Danke – deine Anfrage ist bei uns eingegangen.',
-    requestSentBody: 'Wir bestätigen deine Buchung in Kürze per E-Mail. Schau bitte auch in deinen Spam-Ordner. Deine Referenz:',
+    requestSentBody: "Wir prüfen die Verfügbarkeit und antworten dir in Kürze per E-Mail. Die Buchung gilt erst mit unserer Bestätigung. Schau bitte auch in deinen Spam-Ordner. Deine Referenz:",
     requestFailed: 'Deine Anfrage konnte gerade nicht gesendet werden. Bitte versuche es erneut oder schreib uns per WhatsApp oder E-Mail.',
     needDates: 'Bitte wähle An- und Abreisedatum.',
     whatsapp: 'WhatsApp',
