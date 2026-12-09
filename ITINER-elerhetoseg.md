@@ -24,6 +24,7 @@ Változott fájlok az `availability` ágon:
 
 ## Lépések
 1. **Migráció a hotel Supabase-projektjébe** (`gzduwmudefsxzbwqsfez`, lásd `src/i18n/site.ts` → `backend`). ⚠️ Éles adatbázis, külső művelet: csak a user kifejezett jóváhagyásával. A `20261209b_availability.sql` tartalmát kell lefuttatni (SQL editor vagy `supabase db push`). Más ügyfél projektjébe soha.
+   **A claude.ai-hoz bekötött Supabase connector NEM a hotel fiókja** (ott csak a `tasashazkezelo` szervezet / `kezelotarsashaz` projekt van, ami másik ügyfélé) – azzal semmit ne futtass. A hotel projektje külön fiókban van; a belépési e-mail nincs feljegyezve (valószínűleg a hotel címe, nem megerősített) → a migrációt a user futtatja a hotel fiókjából, vagy ad hozzáférést.
 2. **Ellenőrzés curl-lel** (anon kulccsal, a kulcs nyilvános, a `site.ts`-ben van):
    - `POST {url}/rest/v1/rpc/full_nights` `{"p_from":"<ma>","p_to":"<ma+425>"}` → JSON dátumtömb (lehet üres).
    - `POST {url}/rest/v1/rpc/room_availability` `{"p_arrival":"…","p_departure":"…"}` → szám 0–4.
