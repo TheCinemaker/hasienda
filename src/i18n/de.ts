@@ -10,7 +10,7 @@ export const de: Dict = {
     context: "Aurora Hacienda in Nungwi, Sansibar",
     eyebrow: 'Nungwi · Sansibar · Tansania',
     title: "Boutique Hotel",
-    text: "Nahe am Indischen Ozean: vier Zimmer im traditionellen sansibarischen Stil, eigene Küche und sansibarische Aromen.",
+    text: "Nahe am Indischen Ozean: Zimmer im traditionellen sansibarischen Stil, eigene Küche mit sansibarischen Aromen.",
     cta: 'Buchungsanfrage senden',
     check: 'Verfügbarkeit anfragen',
     time: 'Ortszeit auf Sansibar',
@@ -133,11 +133,13 @@ export const de: Dict = {
   house: {
     eyebrow: 'Das Haus',
     title: 'Sansibarischer Stil',
-    text: 'Das Gebäude ist im traditionellen sansibarischen Stil errichtet.',
+    text: "Die Gebäude sind im traditionellen sansibarischen Stil errichtet.",
     powerLabel: "Immer Strom",
     powerText: "Dank unseres leistungsstarken Generators bleibt niemand je ohne Strom.",
     securityLabel: 'Sorgenfrei',
     securityText: 'Nachtwache durch Imara Security (Tansania) und Videoüberwachung in den Gemeinschaftsbereichen.',
+    internetLabel: "Internet",
+    internetText: "Alle Gäste erhalten kostenloses, stabiles Glasfaser-Internet mit hoher Bandbreite und unbegrenztem Datenvolumen.",
   },
   place: {
     eyebrow: 'Lage',

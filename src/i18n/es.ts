@@ -10,7 +10,7 @@ export const es: Dict = {
     context: "Aurora Hacienda en Nungwi, Zanzíbar",
     eyebrow: 'Nungwi · Zanzíbar · Tanzania',
     title: "Boutique Hotel",
-    text: "Cerca del océano Índico: cuatro habitaciones de estilo tradicional zanzibarí, cocina propia y sabores de Zanzíbar.",
+    text: "Cerca del océano Índico: habitaciones de estilo tradicional zanzibarí, cocina propia con sabores de Zanzíbar.",
     cta: 'Enviar solicitud de reserva',
     check: 'Consultar disponibilidad',
     time: 'Hora local en Zanzíbar',
@@ -133,11 +133,13 @@ export const es: Dict = {
   house: {
     eyebrow: 'La casa',
     title: 'Estilo zanzibarí',
-    text: 'El edificio está construido en el estilo tradicional zanzibarí.',
+    text: "Los edificios están construidos en el estilo tradicional zanzibarí.",
     powerLabel: "Siempre con luz",
     powerText: "Gracias a nuestro potente generador, nadie se queda nunca sin electricidad.",
     securityLabel: 'Con total tranquilidad',
     securityText: 'Vigilancia nocturna de Imara Security (Tanzania) y cámaras en las zonas comunes.',
+    internetLabel: "Internet",
+    internetText: "Ofrecemos a todos nuestros huéspedes internet de fibra gratuito, estable, de alta velocidad y con datos ilimitados.",
   },
   place: {
     eyebrow: 'Ubicación',

@@ -203,6 +203,15 @@ const amenityIcons = [
             <p>{d.house.securityText}</p>
           </div>
         </div>
+        <div class="security-strip">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a5 5 0 0 1 6.4 0M12 19.5v.01"/>
+          </svg>
+          <div>
+            <span>{d.house.internetLabel}</span>
+            <p>{d.house.internetText}</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -552,9 +561,9 @@ const amenityIcons = [
               <span><bdi dir="ltr">{w.display}</bdi></span>
             </a>
           ))}
-          <a href={contact.emailHref} title={contact.email}>
+          <a href={contact.emailHref} class="contact-email">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>
-            <span>{d.book.emailLabel}</span>
+            <span><bdi dir="ltr">{contact.email}</bdi></span>
           </a>
         <a class="book-info" href="#info">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>

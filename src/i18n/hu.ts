@@ -10,7 +10,7 @@ export const hu: Dict = {
     context: "Aurora Hacienda Nungwiban, Zanzibáron",
     eyebrow: 'Nungwi · Zanzibár · Tanzánia',
     title: "Boutique Hotel",
-    text: "Közel az Indiai-óceánhoz: négy szoba hagyományos zanzibári stílusban, saját konyha, zanzibári ízek.",
+    text: "Közel az Indiai-óceánhoz: a szobák hagyományos zanzibári stílusban, saját konyha, zanzibári ízekkel.",
     cta: 'Foglalási kérés küldése',
     check: 'Foglalási kérés',
     time: 'Helyi idő Zanzibáron',
@@ -133,11 +133,13 @@ export const hu: Dict = {
   house: {
     eyebrow: 'A ház',
     title: 'Zanzibári stílus',
-    text: 'Az épület hagyományos zanzibári stílusban készült.',
+    text: "Az épületek hagyományos zanzibári stílusban készültek.",
     powerLabel: "Mindig van áram",
     powerText: "Nagy teljesítményű generátorunknak köszönhetően soha senki nem marad áram nélkül.",
     securityLabel: 'Nyugalom',
     securityText: 'Éjszakai őrzés az Imara Security (Tanzánia) szolgáltatásával, kamerák a közös terekben.',
+    internetLabel: "Internet",
+    internetText: "Stabil, nagy sávszélességű és korlátlan adatforgalmú fibre ingyenes internetet biztosítunk minden kedves vendégünknek.",
   },
   place: {
     eyebrow: 'Helyszín',

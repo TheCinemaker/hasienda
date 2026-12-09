@@ -10,7 +10,7 @@ export const it: Dict = {
     context: "Aurora Hacienda a Nungwi, Zanzibar",
     eyebrow: 'Nungwi · Zanzibar · Tanzania',
     title: "Boutique Hotel",
-    text: "Vicino all’Oceano Indiano: quattro camere in tradizionale stile zanzibarino, cucina nostra e sapori di Zanzibar.",
+    text: "Vicino all’Oceano Indiano: camere in tradizionale stile zanzibarino, cucina nostra con i sapori di Zanzibar.",
     cta: 'Invia una richiesta',
     check: 'Richiedi disponibilità',
     time: 'Ora locale a Zanzibar',
@@ -133,11 +133,13 @@ export const it: Dict = {
   house: {
     eyebrow: 'La casa',
     title: 'Stile zanzibarino',
-    text: 'L’edificio è realizzato nel tradizionale stile zanzibarino.',
+    text: "Gli edifici sono realizzati nel tradizionale stile zanzibarino.",
     powerLabel: "Sempre con la corrente",
     powerText: "Grazie al nostro potente generatore nessuno rimane mai senza elettricità.",
     securityLabel: 'In tutta tranquillità',
     securityText: 'Guardiania notturna di Imara Security (Tanzania) e telecamere nelle aree comuni.',
+    internetLabel: "Internet",
+    internetText: "Offriamo a tutti i nostri ospiti internet in fibra gratuito, stabile, ad alta velocità e con traffico illimitato.",
   },
   place: {
     eyebrow: 'Dove siamo',

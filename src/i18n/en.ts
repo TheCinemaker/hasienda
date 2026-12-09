@@ -10,7 +10,7 @@ export const en = {
     context: "Aurora Hacienda in Nungwi, Zanzibar",
     eyebrow: 'Nungwi · Zanzibar · Tanzania',
     title: "Boutique Hotel",
-    text: "Close to the Indian Ocean: four rooms with traditional island-inspired details, an in-house restaurant and the distinctive flavours of Zanzibar.",
+    text: "Close to the Indian Ocean: rooms in traditional Zanzibar style, our own kitchen and the flavours of Zanzibar.",
     cta: 'Send a booking request',
     check: 'Request your dates',
     time: 'Local time in Zanzibar',
@@ -165,11 +165,13 @@ export const en = {
   house: {
     eyebrow: 'The house',
     title: 'Traditional Zanzibar Architecture',
-    text: 'The house reflects the island’s traditional architecture and craftsmanship.',
+    text: "The buildings are made in the traditional Zanzibar style.",
     powerLabel: "Always powered",
     powerText: "A powerful backup generator helps keep the house running during power cuts.",
     securityLabel: 'Peace of mind',
     securityText: 'Nighttime security by Imara Security (Tanzania) and CCTV in common areas.',
+    internetLabel: "Internet",
+    internetText: "Every guest gets free, stable, high-speed fibre internet with unlimited data.",
   },
   place: {
     eyebrow: 'Location',
