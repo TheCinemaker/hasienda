@@ -560,7 +560,7 @@ const amenityIcons = [
         </a>
         </div>
 
-        <form id="book-form" data-guest-language={new Intl.DisplayNames(['en'], { type: 'language' }).of(lang)} data-email={contact.emailHref} data-backend-url={backend.url} data-backend-key={backend.anonKey} novalidate>
+        <form id="book-form" data-guest-language={new Intl.DisplayNames(['en'], { type: 'language' }).of(lang)} data-email={contact.emailHref} data-backend-url={backend.url} data-backend-key={backend.anonKey} data-msg-dates={d.book.needDates} data-msg-failed={d.book.requestFailed} data-msg-sending={d.book.sending} novalidate>
           <label>{d.book.name}<input name="name" autocomplete="name" required /></label>
           <label>{d.book.email}<input name="email" type="email" autocomplete="email" required /></label>
           <div class="row">
@@ -578,6 +578,11 @@ const amenityIcons = [
           <p class="note">{d.book.rateNote} {d.book.stayNote}</p>
           {backend.url && <p class="note">{d.book.consent} <a href={`/${lang}/legal/`}>{d.footer.legalLink}</a></p>}
         </form>
+        <div class="book-done" id="book-done" role="status">
+          <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+          <h3>{d.book.requestSent}</h3>
+          <p>{d.book.requestSentBody} <strong id="done-code" dir="ltr"></strong></p>
+        </div>
       </div>
 
       <div class="sheet-foot book-foot">
@@ -595,9 +600,13 @@ const amenityIcons = [
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
             <span>{d.dining.back}</span>
           </button>
-          <button class="btn btn--gold" type="submit" form="book-form" data-channel="whatsapp"><span>{d.book.sendWhatsapp}</span></button>
-          <button class="btn" type="button" data-channel="email"><span>{d.book.sendEmail}</span></button>
+          <button class="btn btn--gold btn--request" type="submit" form="book-form" id="book-submit" data-channel="request"><span>{d.book.sendRequest}</span></button>
         </div>
+        <p class="book-alt">
+          <span>{d.book.orSendVia}</span>
+          <button type="button" class="alt-btn" data-channel="whatsapp">WhatsApp</button>
+          <button type="button" class="alt-btn" data-channel="email">{d.book.emailLabel}</button>
+        </p>
       </div>
     </div>
   </div>
@@ -651,39 +660,71 @@ const amenityIcons = [
       return lines.join('\n');
     };
 
-    // save the request in the hotel's booking system (does not delay the chat: opened right after)
-    let lastSaved = '';
-    const saveRequest = () => {
+    // save the request in the hotel's booking system; the big button waits for the answer, WhatsApp / e-mail do not
+    const msgDefault = msgEl.textContent;
+    const refOf = (id) => 'AH-' + String(id).replace(/-/g, '').slice(0, 8).toUpperCase();
+    const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+    const warn = (text, el) => { msgEl.textContent = text; msgEl.hidden = false; el?.focus(); };
+    // what is missing? name and a valid e-mail always; both dates only for the booking request itself
+    const invalid = (needDates) => {
+      if (!bf.elements.name.value.trim()) { warn(msgDefault, bf.elements.name); return true; }
+      if (!EMAIL_RE.test(bf.elements.email.value.trim())) { warn(msgDefault, bf.elements.email); return true; }
+      if (needDates && (!bf.elements.arrival.value || !bf.elements.departure.value)) {
+        warn(bf.dataset.msgDates, (bf.elements.arrival.value ? bf.elements.departure : bf.elements.arrival)._flatpickr?.altInput || bf.elements.arrival);
+        return true;
+      }
+      msgEl.hidden = true;
+      return false;
+    };
+    let lastSaved = '', lastCode = '', pending = null;
+    const postRequest = () => pending ??= (async () => {
       const url = bf.dataset.backendUrl, key = bf.dataset.backendKey;
       const arrival = bf.elements.arrival.value, departure = bf.elements.departure.value;
-      if (!url || !key || !arrival || !departure) return; // the calendar needs both dates
+      if (!url || !key || !arrival || !departure) return { ok: false }; // the calendar needs both dates
       const payload = JSON.stringify({
         p_name: bf.elements.name.value.trim(), p_email: bf.elements.email.value.trim(), p_arrival: arrival, p_departure: departure,
         p_guests: Number(bf.elements.guests.value) || 2, p_transfer: bf.elements.transfer.checked,
         p_flight: bf.elements.transfer.checked ? bf.elements.flight.value.trim() : '', p_message: bf.elements.message.value.trim(),
         p_language: document.documentElement.lang, p_website: bf.elements.website.value,
       });
-      if (payload === lastSaved) return; // same request sent again (e.g. WhatsApp and then email)
-      lastSaved = payload;
-      fetch(url + '/rest/v1/rpc/submit_booking_request', {
-        method: 'POST', keepalive: true, body: payload,
-        headers: { 'Content-Type': 'application/json', apikey: key, Authorization: 'Bearer ' + key },
-      }).then((r) => { if (!r.ok) lastSaved = ''; }).catch(() => { lastSaved = ''; });
+      if (payload === lastSaved) return { ok: true, code: lastCode }; // same request sent again (e.g. WhatsApp after the big button)
+      try {
+        const r = await fetch(url + '/rest/v1/rpc/submit_booking_request', {
+          method: 'POST', keepalive: true, body: payload, signal: AbortSignal.timeout?.(12000), // a silent server must not leave the button waiting for ever
+          headers: { 'Content-Type': 'application/json', apikey: key, Authorization: 'Bearer ' + key },
+        });
+        if (!r.ok) return { ok: false };
+        const id = await r.json();
+        lastSaved = payload; lastCode = id ? refOf(id) : '';
+        return { ok: true, code: lastCode };
+      } catch { return { ok: false }; }
+    })().finally(() => { pending = null; });
+    const saveRequest = () => { void postRequest(); };
+
+    const submitBtn = document.getElementById('book-submit');
+    const bookModal = document.getElementById('book-modal');
+    const submitRequest = async () => {
+      if (invalid(true) || submitBtn.disabled) return;
+      const label = submitBtn.firstElementChild, original = label.textContent;
+      submitBtn.disabled = true; label.textContent = bf.dataset.msgSending;
+      const res = await postRequest();
+      submitBtn.disabled = false; label.textContent = original;
+      if (!res.ok) { warn(bf.dataset.msgFailed); return; }
+      bf.querySelectorAll('input').forEach((i) => i._flatpickr?.close()); // the date picker must not float over the thank-you
+      document.getElementById('done-code').textContent = res.code;
+      bookModal.classList.add('is-done');
+      bookModal.querySelector('.sheet-body')?.scrollTo({ top: 0 });
     };
+    // when the sheet is closed, the next opening starts with an empty "thank you" state
+    new MutationObserver(() => { if (!bookModal.classList.contains('open') && bookModal.classList.contains('is-done')) bookModal.classList.remove('is-done'); })
+      .observe(bookModal, { attributes: true, attributeFilter: ['class'] });
     const flightRow = bf.querySelector('.flight-row');
     const syncFlight = () => { flightRow.hidden = !bf.elements.transfer.checked; };
     bf.elements.transfer.addEventListener('change', syncFlight);
 
     const waChoice = document.getElementById('wa-choice');
     const dispatchInquiry = (channel, number) => {
-      const nameEl = bf.elements.name, emailEl = bf.elements.email;
-      const bad = !nameEl.value.trim() ? nameEl : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(emailEl.value.trim()) ? emailEl : null;
-      if (bad) { // name and a valid e-mail are needed: the confirmation is sent there
-        msgEl.hidden = false;
-        bad.focus();
-        return;
-      }
-      msgEl.hidden = true;
+      if (invalid(false)) return; // name and a valid e-mail: the confirmation is sent there
       const body = buildInquiry();
       if (channel === 'email') {
         const subject = encodeURIComponent('Booking Inquiry — Aurora Hacienda Zanzibar');
@@ -704,8 +745,9 @@ const amenityIcons = [
 
     bf.addEventListener('submit', (e) => {
       e.preventDefault();
-      dispatchInquiry('whatsapp');
+      submitRequest();
     });
+    document.querySelector('#book-modal button[data-channel="whatsapp"]')?.addEventListener('click', () => dispatchInquiry('whatsapp'));
     document.querySelector('#book-modal button[data-channel="email"]')?.addEventListener('click', () => {
       waChoice.hidden = true;
       dispatchInquiry('email');

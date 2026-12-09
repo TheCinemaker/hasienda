@@ -2699,3 +2699,25 @@ html[lang='ar'] .doc-facts dt, html[lang='ar'] .doc-brand b, html[lang='ar'] .do
 .flight-row[hidden] { display: none; }
 .book-modal form .flight-row { grid-column: 1 / -1; }
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* ---------- booking sheet: one big request button, WhatsApp / e-mail as small alternatives ---------- */
+.book-actions { grid-template-columns: auto 1fr; }
+.book-actions .btn--request { font-size: .8rem; letter-spacing: .14em; padding: 16px 18px; }
+.book-alt { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; margin: 0; font-size: .78rem; color: var(--muted, #b9ab9c); }
+.alt-btn { background: none; border: 0; border-bottom: 1px solid var(--gold-line); color: var(--gold-bright); font: inherit; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; padding: 6px 2px; cursor: pointer; }
+.alt-btn:hover, .alt-btn:focus-visible { color: #fff; border-bottom-color: #fff; }
+.book-done { display: none; place-items: center; text-align: center; gap: 12px; padding: 34px 10px 30px; color: var(--gold-bright); }
+.book-done h3 { margin: 0; font-family: var(--serif, inherit); font-weight: 500; font-size: clamp(1.4rem, 3.4vw, 1.9rem); color: #fff; }
+.book-done p { margin: 0; max-width: 44ch; line-height: 1.6; color: var(--text-soft, #d8cdbf); }
+.book-done strong { display: block; margin-top: 6px; font-size: 1.5rem; letter-spacing: .16em; color: var(--gold-bright); }
+.book-modal.is-done .book-done { display: grid; }
+.book-modal.is-done #book-form, .book-modal.is-done .book-alt, .book-modal.is-done .btn--request, .book-modal.is-done .form-msg, .book-modal.is-done .wa-choice, .book-modal.is-done .direct-contact { display: none !important; }
+.book-modal.is-done .book-actions { grid-template-columns: 1fr; }
+@media (max-width: 620px) {
+  .book-actions { grid-template-columns: 1fr; }
+  .book-actions .btn--request { order: -1; font-size: .78rem; padding: 15px 10px; }
+  .book-actions .sheet-back { grid-column: auto; order: 3; }
+}
+@media (max-height: 560px) {
+  .book-actions { grid-template-columns: auto 1fr; }
+}
