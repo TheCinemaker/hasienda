@@ -401,3 +401,87 @@ initDatePickers();
 // a shared link ending in #book opens the booking sheet straight away
 if (location.hash === '#book') openSheet(bookModal);
 if (location.hash === '#info') openSheet(infoModal);
+
+/* ---------- room photo gallery (shared by all rooms) ---------- */
+const galleryEl = document.getElementById('gallery') as Sheet | null;
+if (galleryEl) {
+  const imgs = [...galleryEl.querySelectorAll<HTMLImageElement>('.gallery-img')];
+  const thumbs = [...galleryEl.querySelectorAll<HTMLButtonElement>('[data-gallery-go]')];
+  const counter = document.getElementById('gallery-i');
+  const n = imgs.length;
+  const rtl = document.documentElement.dir === 'rtl';
+  let current = 0;
+  let opener: HTMLElement | null = null;
+
+  // the big pictures load only when needed: the one shown and its two neighbours
+  const load = (i: number) => {
+    const img = imgs[(i + n) % n];
+    if (img && !img.getAttribute('srcset') && img.dataset.srcset) {
+      img.srcset = img.dataset.srcset;
+      img.src = img.dataset.src || '';
+    }
+  };
+  const show = (i: number) => {
+    current = (i + n) % n;
+    imgs.forEach((img, j) => (img.hidden = j !== current));
+    thumbs.forEach((t, j) => t.setAttribute('aria-current', String(j === current)));
+    if (counter) counter.textContent = String(current + 1);
+    load(current);
+    load(current + 1);
+    load(current - 1);
+    thumbs[current]?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  };
+  const isOpen = () => galleryEl.classList.contains('open');
+  const openGallery = (trigger: HTMLElement) => {
+    opener = trigger;
+    galleryEl.classList.add('open');
+    galleryEl.setAttribute('aria-hidden', 'false');
+    galleryEl.inert = false;
+    document.body.classList.add('lock');
+    setHeaderHidden(true);
+    lenis?.stop();
+    show(0);
+    galleryEl.querySelector<HTMLElement>('.gallery-close')?.focus({ preventScroll: true });
+  };
+  const closeGallery = () => {
+    if (!isOpen()) return;
+    galleryEl.classList.remove('open');
+    galleryEl.setAttribute('aria-hidden', 'true');
+    galleryEl.inert = true;
+    if (!menu.classList.contains('open') && !openedSheet()) {
+      document.body.classList.remove('lock');
+      lenis?.start();
+    }
+    setHeaderHidden(false);
+    opener?.focus({ preventScroll: true });
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-gallery-open]').forEach((btn) => btn.addEventListener('click', () => openGallery(btn)));
+  galleryEl.querySelector('[data-gallery-close]')?.addEventListener('click', closeGallery);
+  galleryEl.querySelectorAll<HTMLElement>('[data-gallery-step]').forEach((btn) =>
+    btn.addEventListener('click', () => show(current + Number(btn.dataset.galleryStep)))
+  );
+  thumbs.forEach((t) => t.addEventListener('click', () => show(Number(t.dataset.galleryGo))));
+  // a click on the dark area around the picture closes it
+  galleryEl.querySelector('.gallery-stage')?.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeGallery();
+  });
+
+  addEventListener('keydown', (e) => {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') closeGallery();
+    else if (e.key === 'ArrowRight') show(current + (rtl ? -1 : 1));
+    else if (e.key === 'ArrowLeft') show(current + (rtl ? 1 : -1));
+  });
+
+  // swipe on phones
+  let startX = 0;
+  let startY = 0;
+  const stage = galleryEl.querySelector<HTMLElement>('.gallery-stage');
+  stage?.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
+  stage?.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(current + ((dx < 0) !== rtl ? 1 : -1));
+  }, { passive: true });
+}

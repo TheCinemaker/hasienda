@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
+import images from '../../generated/images.json';
 import { available, t, type Locale } from '../../i18n';
 import { backend, contact, coordsDisplay, mapUrl, partners } from '../../i18n/site';
 
@@ -8,6 +9,9 @@ export function getStaticPaths() {
   return available.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Locale;
+// room interior photos (public/images/rooms/01.jpg ...); every room is laid out the same, so all rooms share them
+const roomGallery = ((images as any).__roomGallery || []) as { name: string; width: number; height: number; widths: number[] }[];
+const optUrl = (name: string, w: number | string) => `/images/opt/${name}-${w}.webp`;
 const d = t(lang);
 
 // buttons under each section of the travel information, by section index
@@ -130,6 +134,12 @@ const amenityIcons = [
                   <strong>{d.rooms.rateBasis}</strong>
                   <small>{d.rooms.rateInquiry}</small>
                 </p>
+                {roomGallery.length > 0 && (
+                  <button type="button" class="btn btn--photos" data-gallery-open>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg>
+                    <span>{d.rooms.photos} ({roomGallery.length})</span>
+                  </button>
+                )}
                 <a class="btn" href="#book"><span>{d.rooms.request}</span></a>
               </div>
             </div>
@@ -536,6 +546,33 @@ const amenityIcons = [
       </div>
     </div>
   </div>
+
+  {roomGallery.length > 0 && (
+    <div class="gallery" id="gallery" role="dialog" aria-modal="true" aria-label={d.rooms.photos} aria-hidden="true" inert data-lenis-prevent>
+      <p class="gallery-count" dir="ltr" aria-live="polite"><span id="gallery-i">1</span> / {roomGallery.length}</p>
+      <button type="button" class="gallery-close" data-gallery-close aria-label={d.nav.close}>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <div class="gallery-stage" id="gallery-stage">
+        {roomGallery.map((g, i) => (
+          <img class="gallery-img" data-src={optUrl(g.name, g.widths[Math.min(1, g.widths.length - 1)])} data-srcset={g.widths.map((w) => `${optUrl(g.name, w)} ${w}w`).join(', ')} sizes="100vw" width={g.width} height={g.height} alt={`${d.rooms.photoAlt} (${i + 1}/${roomGallery.length})`} hidden={i !== 0} decoding="async" />
+        ))}
+      </div>
+      <button type="button" class="gallery-nav gallery-prev" data-gallery-step="-1" aria-label={d.rooms.photoPrev}>
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button type="button" class="gallery-nav gallery-next" data-gallery-step="1" aria-label={d.rooms.photoNext}>
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <div class="gallery-thumbs">
+        {roomGallery.map((g, i) => (
+          <button type="button" data-gallery-go={i} aria-label={`${d.rooms.photos} ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'}>
+            <img src={optUrl(g.name, 'thumb')} alt="" width="120" height="75" loading="lazy" />
+          </button>
+        ))}
+      </div>
+    </div>
+  )}
 
   <div class="sheet-modal book-modal" id="book-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="book-modal-title" aria-hidden="true" inert>
     <div class="sheet-backdrop" data-close-modal></div>
