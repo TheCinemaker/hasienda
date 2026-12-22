@@ -610,6 +610,7 @@ const amenityIcons = [
         </div>
 
         <form id="book-form" data-guest-language={new Intl.DisplayNames(['en'], { type: 'language' }).of(lang)} data-email={contact.emailHref} data-backend-url={backend.url} data-backend-key={backend.anonKey} data-msg-dates={d.book.needDates} data-msg-failed={d.book.requestFailed} data-msg-sending={d.book.sending} novalidate>
+          <p class="not-booking"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v6M12 16.5v.01"/></svg><strong>{d.book.notBooking}</strong></p>
           <p class="pay-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg><span>{d.book.payNote}</span></p>
           <label>{d.book.name}<input name="name" autocomplete="name" required /></label>
           <label>{d.book.email}<input name="email" type="email" autocomplete="email" required /></label>
@@ -632,6 +633,7 @@ const amenityIcons = [
         <div class="book-done" id="book-done" role="status">
           <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
           <h3>{d.book.requestSent}</h3>
+          <p class="not-booking"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v6M12 16.5v.01"/></svg><strong>{d.book.notBooking}</strong></p>
           <p>{d.book.requestSentBody} <strong id="done-code" dir="ltr"></strong></p>
           <p>{d.book.payNote}</p>
         </div>

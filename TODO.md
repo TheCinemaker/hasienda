@@ -1,5 +1,15 @@
 # TODO
 
+## Nyitva a céges gépről (2026-12-09, nem került gitbe; visszaírva 2026-12-22)
+- [ ] **Admin nyomtatás:** az első oldal üres, a foglalási lap a 2. oldalon kezdődik (minta: céges mentés, „Aurora Hacienda – Front Desk PMS.pdf”).
+- [ ] **PDF aláírás:** a foglalási lap aljára kell „Vendég aláírása / dátum” és „Recepció” vonal (a vendég aláírja).
+- [ ] **Admin foglalás oldalsáv:** a felső „E-mail” gomb törlése; a levelezés alul marad, a Nyomtatás is.
+- [ ] **Check-in / Check-out:** egy-egy gomb (`checked_in_at`, `checked_out_at`); a „Megerősítve” állapot marad.
+- [ ] **receive-email / send-reply:** az `ilike` keresésben a `_` és `%` jelek escape-elése (különben más foglaláshoz kerülhet a levél).
+- [ ] **send-reply:** ha a levél kiment, de a mentés elhasal, sikert adjon figyelmeztetéssel (különben újraküldéskor a vendég kétszer kapja meg).
+- [ ] Később: értesítő levél a tulajnak új kérésnél és vendégválasznál; 8 nyelvű gyorssablonok; szobaállapot; járatkövetés (AirLabs).
+- [ ] Később, csak ha kell: spamszűrés a bejövő leveleken.
+
 ## Design-referenciák
 - Atlantis The Palm: teljes képernyős képes szekciók, középre igazított felirat, körvonalas gomb, oldalsó pöttyök
 - The Mora Zanzibar: foglalósáv a hero alján, vonalas SVG ikonos gyorsgombok, helyi idő

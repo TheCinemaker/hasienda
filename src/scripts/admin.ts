@@ -111,6 +111,7 @@ const TEXT = {
     noNew: 'Nincs feldolgozatlan foglalási kérés.',
     openFolio: 'Folió',
     quickConfirm: 'Megerősítés',
+    confirmAsk: 'Ezzel az érdeklődésből FOGLALÁS lesz: a szoba lefoglalódik, és a vendég megkapja a visszaigazoló levelet (PDF). Ha csak válaszolni szeretnél neki, használd lent az üzenetmezőt. Folytatod?',
 
     todayMoves: 'Mai forgalom',
     arrivals: 'Érkezők ma',
@@ -127,13 +128,13 @@ const TEXT = {
     unassigned: 'Szoba nélkül',
     unassignedSub: 'Kiosztásra vár',
     suiteSub: 'Lakosztály',
-    legNew: 'Új kérés',
+    legNew: 'Érdeklődés',
     legOff: 'Lemondva / elutasítva',
     clickToBook: 'Kattints egy üres napra új foglaláshoz',
 
     ledgerTitle: 'Összes foglalás',
     fAll: 'Összes',
-    fNew: 'Új kérés',
+    fNew: 'Érdeklődés',
     fConfirmed: 'Megerősítve',
     fInHouse: 'Bentlakó',
     fOff: 'Lezárt',
@@ -170,7 +171,7 @@ const TEXT = {
     saveChanges: 'Módosítások mentése',
     autoSaveHint: 'A szoba, a pipák és a transzfer azonnal mentődik.',
 
-    status: { new: 'Új kérés', confirmed: 'Megerősítve', declined: 'Elutasítva', cancelled: 'Lemondva' },
+    status: { new: 'Érdeklődés', confirmed: 'Megerősítve', declined: 'Elutasítva', cancelled: 'Lemondva' },
     nights: (n: number) => `${n} éjszaka`,
     persons: (n: number) => `${n} fő`,
     guestName: 'Vendég neve',
@@ -298,6 +299,7 @@ const TEXT = {
     noNew: 'No pending booking requests.',
     openFolio: 'Open Folio',
     quickConfirm: 'Confirm',
+    confirmAsk: 'This turns the inquiry into a BOOKING: the room is reserved and the guest receives the confirmation e-mail (PDF). To just reply, use the message box below. Continue?',
 
     todayMoves: "Today's Movements",
     arrivals: 'Arrivals Today',
@@ -314,13 +316,13 @@ const TEXT = {
     unassigned: 'Unassigned',
     unassignedSub: 'Needs suite',
     suiteSub: 'Luxury Suite',
-    legNew: 'Pending request',
+    legNew: 'Inquiry',
     legOff: 'Cancelled / declined',
     clickToBook: 'Click any empty cell to create a reservation',
 
     ledgerTitle: 'All Reservations',
     fAll: 'All',
-    fNew: 'Pending',
+    fNew: 'Inquiries',
     fConfirmed: 'Confirmed',
     fInHouse: 'In-House',
     fOff: 'Closed',
@@ -357,7 +359,7 @@ const TEXT = {
     saveChanges: 'Save changes',
     autoSaveHint: 'Suite, transfer & compliance toggles save automatically.',
 
-    status: { new: 'Pending', confirmed: 'Confirmed', declined: 'Declined', cancelled: 'Cancelled' },
+    status: { new: 'Inquiry', confirmed: 'Confirmed', declined: 'Declined', cancelled: 'Cancelled' },
     nights: (n: number) => `${n} night${n === 1 ? '' : 's'}`,
     persons: (n: number) => `${n} guest${n === 1 ? '' : 's'}`,
     guestName: 'Guest name',
@@ -2027,6 +2029,7 @@ async function quickConfirm(id: string) {
     toast(tx().noFree, true);
     return;
   }
+  if (!window.confirm(tx().confirmAsk)) return;
   unseen.delete(id);
   await patchBooking(id, { room_id: chosen, status: 'confirmed' });
 }
@@ -2239,6 +2242,7 @@ function renderDrawer() {
           toast(x.noFree, true);
           return;
         }
+        if (!window.confirm(x.confirmAsk)) return;
         patch.room_id = chosen;
         patch.status = 'confirmed';
       } else {
