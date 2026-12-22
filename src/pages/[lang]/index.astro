@@ -10,7 +10,11 @@ export function getStaticPaths() {
 }
 const lang = Astro.params.lang as Locale;
 // room interior photos (public/images/rooms/01.jpg ...); every room is laid out the same, so all rooms share them
-const roomGallery = ((images as any).__roomGallery || []) as { name: string; width: number; height: number; widths: number[] }[];
+type GalleryItem = { name: string; file: string; width: number; height: number; widths: number[] };
+const galleries = ((images as any).__galleries || {}) as Record<string, GalleryItem[]>;
+const roomSet = (i: number) => galleries[`room-${i + 1}`] || [];
+const hotelSet = galleries.hotel || [];
+const videoSet = galleries.videos || [];
 const optUrl = (name: string, w: number | string) => `/images/opt/${name}-${w}.webp`;
 const d = t(lang);
 // price list: periods still running when the site is built (the page also hides ended rows itself)
@@ -147,10 +151,10 @@ const amenityIcons = [
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M8 3v4M16 3v4M8 14h3M8 17h6"/></svg>
                   <span>{d.rooms.ratesBtn}</span>
                 </a>
-                {roomGallery.length > 0 && (
-                  <button type="button" class="btn btn--photos" data-gallery-open>
+                {roomSet(i).length > 0 && (
+                  <button type="button" class="btn btn--photos" data-gallery-open={`room-${i + 1}`}>
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg>
-                    <span>{d.rooms.photos} ({roomGallery.length})</span>
+                    <span>{d.rooms.photos} ({roomSet(i).length})</span>
                   </button>
                 )}
                 <a class="btn" href="#book"><span>{d.rooms.request}</span></a>
@@ -235,6 +239,22 @@ const amenityIcons = [
             <p>{d.house.internetText}</p>
           </div>
         </div>
+        {(hotelSet.length > 0 || videoSet.length > 0) && (
+          <div class="house-media">
+            {hotelSet.length > 0 && (
+              <button type="button" class="btn btn--photos" data-gallery-open="hotel">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg>
+                <span>{d.rooms.photos} ({hotelSet.length})</span>
+              </button>
+            )}
+            {videoSet.length > 0 && (
+              <button type="button" class="btn btn--photos" data-gallery-open="videos">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
+                <span>{d.house.videos} ({videoSet.length})</span>
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </section>
 
@@ -560,32 +580,46 @@ const amenityIcons = [
     </div>
   </div>
 
-  {roomGallery.length > 0 && (
-    <div class="gallery" id="gallery" role="dialog" aria-modal="true" aria-label={d.rooms.photos} aria-hidden="true" inert data-lenis-prevent>
-      <p class="gallery-count" dir="ltr" aria-live="polite"><span id="gallery-i">1</span> / {roomGallery.length}</p>
-      <button type="button" class="gallery-close" data-gallery-close aria-label={d.nav.close}>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
-      </button>
-      <div class="gallery-stage" id="gallery-stage">
-        {roomGallery.map((g, i) => (
-          <img class="gallery-img" data-src={optUrl(g.name, g.widths[Math.min(1, g.widths.length - 1)])} data-srcset={g.widths.map((w) => `${optUrl(g.name, w)} ${w}w`).join(', ')} sizes="100vw" width={g.width} height={g.height} alt={`${d.rooms.photoAlt} (${i + 1}/${roomGallery.length})`} hidden={i !== 0} decoding="async" />
-        ))}
+  {Object.entries(galleries).filter(([, items]) => items.length > 0).map(([set, items]) => {
+    const isVideo = set === 'videos';
+    const room = set.startsWith('room-') ? d.rooms.items[Number(set.slice(5)) - 1]?.name : '';
+    const label = isVideo ? d.house.videos : room ? `${room} – ${d.rooms.photos}` : d.rooms.photos;
+    const alt = (i: number) => `${isVideo ? d.house.videoAlt : room ? `${room} – ${d.rooms.photoAlt}` : d.house.photoAlt} (${i + 1}/${items.length})`;
+    return (
+      <div class="gallery" id={`gallery-${set}`} data-gallery={set} role="dialog" aria-modal="true" aria-label={label} aria-hidden="true" inert data-lenis-prevent>
+        <p class="gallery-count" dir="ltr" aria-live="polite"><span data-gallery-i>1</span> / {items.length}</p>
+        <button type="button" class="gallery-close" data-gallery-close aria-label={d.nav.close}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+        <div class="gallery-stage">
+          {items.map((g, i) =>
+            isVideo ? (
+              <video class="gallery-img gallery-video" data-src={`/videos/${g.file}.mp4`} poster={optUrl(g.name, g.widths[Math.min(1, g.widths.length - 1)])} controls playsinline preload="none" width={g.width} height={g.height} aria-label={alt(i)} hidden={i !== 0}></video>
+            ) : (
+              <img class="gallery-img" data-src={optUrl(g.name, g.widths[Math.min(1, g.widths.length - 1)])} data-srcset={g.widths.map((w) => `${optUrl(g.name, w)} ${w}w`).join(', ')} sizes="100vw" width={g.width} height={g.height} alt={alt(i)} hidden={i !== 0} decoding="async" />
+            )
+          )}
+        </div>
+        {items.length > 1 && (
+          <>
+            <button type="button" class="gallery-nav gallery-prev" data-gallery-step="-1" aria-label={d.rooms.photoPrev}>
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button type="button" class="gallery-nav gallery-next" data-gallery-step="1" aria-label={d.rooms.photoNext}>
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <div class="gallery-thumbs">
+              {items.map((g, i) => (
+                <button type="button" data-gallery-go={i} aria-label={`${label} ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'}>
+                  <img data-src={optUrl(g.name, 'thumb')} alt="" width="120" height="75" />
+                </button>
+              ))}
+            </div>
+          </>
+        )}
       </div>
-      <button type="button" class="gallery-nav gallery-prev" data-gallery-step="-1" aria-label={d.rooms.photoPrev}>
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-      </button>
-      <button type="button" class="gallery-nav gallery-next" data-gallery-step="1" aria-label={d.rooms.photoNext}>
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-      </button>
-      <div class="gallery-thumbs">
-        {roomGallery.map((g, i) => (
-          <button type="button" data-gallery-go={i} aria-label={`${d.rooms.photos} ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'}>
-            <img data-src={optUrl(g.name, 'thumb')} alt="" width="120" height="75" />
-          </button>
-        ))}
-      </div>
-    </div>
-  )}
+    );
+  })}
 
   <div class="sheet-modal rates-modal" id="rates-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="rates-modal-title" aria-hidden="true" inert>
     <div class="sheet-backdrop" data-close-modal></div>

@@ -1,5 +1,14 @@
 # TODO
 
+## Kérdések a tulajnak (2026-12-22, kiküldve a fejlesztőn keresztül)
+- [ ] 3. fő ára (éjszakánként, reggelivel?); gyerekár; 1 fős ár
+- [ ] Mind a 4 szoba ára ugyanaz? Az árak tartalmazzák az adókat, illetékeket?
+- [ ] Booking.com: van „Naptárak szinkronizálása” (iCal)? 1 szobatípus 4 szobával vagy 4 külön szoba?
+- [ ] Mely felületeken él már a hotel (Booking, Airbnb, Agoda, Expedia, TripAdvisor)?
+- [ ] A „csak érdeklődött” vendég: a Megerősítés gombot nyomta meg? (a két képernyőkép)
+- [ ] Melyik fotó melyik szobáé (képek: `inbox/uj-kepek/szoba-1…4`)
+- [ ] A 2028-as árak, ha megvannak
+
 ## Nyitva a céges gépről (2026-12-09, nem került gitbe; visszaírva 2026-12-22)
 - [ ] **Admin nyomtatás:** az első oldal üres, a foglalási lap a 2. oldalon kezdődik (minta: céges mentés, „Aurora Hacienda – Front Desk PMS.pdf”).
 - [ ] **PDF aláírás:** a foglalási lap aljára kell „Vendég aláírása / dátum” és „Recepció” vonal (a vendég aláírja).

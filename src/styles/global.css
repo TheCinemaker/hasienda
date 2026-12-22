@@ -2771,6 +2771,10 @@ html[lang='ar'] .doc-facts dt, html[lang='ar'] .doc-brand b, html[lang='ar'] .do
 .gallery-stage { position: relative; display: grid; place-items: center; min-height: 0; padding: 64px clamp(12px, 6vw, 96px) 12px; }
 .gallery-img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); animation: gallery-in .45s var(--ease); }
 .gallery-img[hidden] { display: none; }
+.gallery-video { width: min(100%, 1280px); height: auto; max-height: 100%; background: #000; }
+/* the house section: gallery buttons under the facts */
+.house-media { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.house-media .btn { flex: 1 1 200px; justify-content: center; }
 @keyframes gallery-in { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
 .gallery-count { position: absolute; top: 22px; inset-inline-start: clamp(16px, 4vw, 40px); margin: 0; z-index: 2; font-size: .78rem; letter-spacing: .24em; color: var(--gold-bright); }
 .gallery-close { position: absolute; top: 12px; inset-inline-end: clamp(10px, 3vw, 28px); z-index: 2; width: 48px; height: 48px; display: grid; place-items: center; background: transparent; border: 1px solid var(--gold-line); color: var(--ivory); cursor: pointer; }

@@ -150,6 +150,9 @@ export const ru: Dict = {
     securityText: 'Ночная охрана компании Imara Security (Танзания) и видеонаблюдение в общих зонах.',
     internetLabel: "Интернет",
     internetText: "Для всех гостей — бесплатный стабильный оптоволоконный интернет с высокой скоростью и безлимитным трафиком.",
+    videos: "Видео",
+    photoAlt: "Aurora Hacienda Zanzibar – дом, сад и Нунгви",
+    videoAlt: "Видеоэкскурсия по Aurora Hacienda Zanzibar",
   },
   place: {
     eyebrow: 'Расположение',

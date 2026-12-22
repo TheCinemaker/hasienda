@@ -150,6 +150,9 @@ export const hu: Dict = {
     securityText: 'Éjszakai őrzés az Imara Security (Tanzánia) szolgáltatásával, kamerák a közös terekben.',
     internetLabel: "Internet",
     internetText: "Stabil, nagy sávszélességű és korlátlan adatforgalmú fibre ingyenes internetet biztosítunk minden kedves vendégünknek.",
+    videos: "Videók",
+    photoAlt: "Aurora Hacienda Zanzibar – a ház, a kert és Nungwi",
+    videoAlt: "Videós körbevezetés az Aurora Haciendán",
   },
   place: {
     eyebrow: 'Helyszín',

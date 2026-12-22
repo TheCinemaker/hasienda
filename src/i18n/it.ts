@@ -150,6 +150,9 @@ export const it: Dict = {
     securityText: 'Guardiania notturna di Imara Security (Tanzania) e telecamere nelle aree comuni.',
     internetLabel: "Internet",
     internetText: "Offriamo a tutti i nostri ospiti internet in fibra gratuito, stabile, ad alta velocità e con traffico illimitato.",
+    videos: "Video",
+    photoAlt: "Aurora Hacienda Zanzibar – la casa, il giardino e Nungwi",
+    videoAlt: "Tour video di Aurora Hacienda Zanzibar",
   },
   place: {
     eyebrow: 'Dove siamo',

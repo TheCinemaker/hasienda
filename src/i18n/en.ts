@@ -182,6 +182,9 @@ export const en = {
     securityText: 'Nighttime security by Imara Security (Tanzania) and CCTV in common areas.',
     internetLabel: "Internet",
     internetText: "Every guest gets free, stable, high-speed fibre internet with unlimited data.",
+    videos: "Videos",
+    photoAlt: "Aurora Hacienda Zanzibar – the house, the garden and Nungwi",
+    videoAlt: "Video tour of Aurora Hacienda Zanzibar",
   },
   place: {
     eyebrow: 'Location',

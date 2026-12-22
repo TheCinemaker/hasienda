@@ -150,6 +150,9 @@ export const ar: Dict = {
     securityText: 'حراسة ليلية من شركة Imara Security (تنزانيا) وكاميرات مراقبة في المناطق المشتركة.',
     internetLabel: "الإنترنت",
     internetText: "نوفّر لجميع ضيوفنا إنترنت ألياف ضوئية مجانيًا ومستقرًا وعالي السرعة وبدون حد لاستهلاك البيانات.",
+    videos: "فيديوهات",
+    photoAlt: "Aurora Hacienda Zanzibar – المنزل والحديقة ونونغوي",
+    videoAlt: "جولة بالفيديو في Aurora Hacienda Zanzibar",
   },
   place: {
     eyebrow: 'الموقع',

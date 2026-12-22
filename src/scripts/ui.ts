@@ -420,38 +420,46 @@ initDatePickers();
 if (location.hash === '#book') openSheet(bookModal);
 if (location.hash === '#info') openSheet(infoModal);
 
-/* ---------- room photo gallery (shared by all rooms) ---------- */
-const galleryEl = document.getElementById('gallery') as Sheet | null;
-if (galleryEl) {
-  const imgs = [...galleryEl.querySelectorAll<HTMLImageElement>('.gallery-img')];
+/* ---------- photo and video galleries (one per room, the house, the videos) ---------- */
+const galleryEls = [...document.querySelectorAll<Sheet>('.gallery[data-gallery]')];
+const galleryRtl = document.documentElement.dir === 'rtl';
+let openGalleryEl: Sheet | null = null;
+
+const setupGallery = (galleryEl: Sheet) => {
+  const items = [...galleryEl.querySelectorAll<HTMLImageElement | HTMLVideoElement>('.gallery-img')];
   const thumbs = [...galleryEl.querySelectorAll<HTMLButtonElement>('[data-gallery-go]')];
-  const counter = document.getElementById('gallery-i');
-  const n = imgs.length;
-  const rtl = document.documentElement.dir === 'rtl';
+  const counter = galleryEl.querySelector('[data-gallery-i]');
+  const n = items.length;
   let current = 0;
   let opener: HTMLElement | null = null;
 
-  // the big pictures load only when needed: the one shown and its two neighbours
-  const load = (i: number) => {
-    const img = imgs[(i + n) % n];
-    if (img && !img.getAttribute('srcset') && img.dataset.srcset) {
-      img.srcset = img.dataset.srcset;
-      img.src = img.dataset.src || '';
+  // pictures load only when needed: the one shown and its two neighbours; a video only when shown
+  const load = (i: number, isShown: boolean) => {
+    const el = items[(i + n) % n];
+    if (!el) return;
+    if (el instanceof HTMLVideoElement) {
+      if (isShown && !el.getAttribute('src') && el.dataset.src) el.src = el.dataset.src;
+    } else if (!el.getAttribute('srcset') && el.dataset.srcset) {
+      el.srcset = el.dataset.srcset;
+      el.src = el.dataset.src || '';
     }
   };
+  const pauseAll = () => items.forEach((el) => el instanceof HTMLVideoElement && el.pause());
   const show = (i: number) => {
     current = (i + n) % n;
-    imgs.forEach((img, j) => (img.hidden = j !== current));
+    pauseAll();
+    items.forEach((el, j) => (el.hidden = j !== current));
     thumbs.forEach((t, j) => t.setAttribute('aria-current', String(j === current)));
     if (counter) counter.textContent = String(current + 1);
-    load(current);
-    load(current + 1);
-    load(current - 1);
+    load(current, true);
+    load(current + 1, false);
+    load(current - 1, false);
     thumbs[current]?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
   };
   const isOpen = () => galleryEl.classList.contains('open');
-  const openGallery = (trigger: HTMLElement) => {
+  const open = (trigger: HTMLElement) => {
     opener = trigger;
+    openGalleryEl = galleryEl;
     galleryEl.classList.add('open');
     galleryEl.setAttribute('aria-hidden', 'false');
     galleryEl.inert = false;
@@ -462,11 +470,13 @@ if (galleryEl) {
     show(0);
     galleryEl.querySelector<HTMLElement>('.gallery-close')?.focus({ preventScroll: true });
   };
-  const closeGallery = () => {
+  const close = () => {
     if (!isOpen()) return;
+    pauseAll();
     galleryEl.classList.remove('open');
     galleryEl.setAttribute('aria-hidden', 'true');
     galleryEl.inert = true;
+    openGalleryEl = null;
     if (!menu.classList.contains('open') && !openedSheet()) {
       document.body.classList.remove('lock');
       lenis?.start();
@@ -475,32 +485,34 @@ if (galleryEl) {
     opener?.focus({ preventScroll: true });
   };
 
-  document.querySelectorAll<HTMLElement>('[data-gallery-open]').forEach((btn) => btn.addEventListener('click', () => openGallery(btn)));
-  galleryEl.querySelector('[data-gallery-close]')?.addEventListener('click', closeGallery);
+  document.querySelectorAll<HTMLElement>(`[data-gallery-open="${galleryEl.dataset.gallery}"]`).forEach((btn) => btn.addEventListener('click', () => open(btn)));
+  galleryEl.querySelector('[data-gallery-close]')?.addEventListener('click', close);
   galleryEl.querySelectorAll<HTMLElement>('[data-gallery-step]').forEach((btn) =>
     btn.addEventListener('click', () => show(current + Number(btn.dataset.galleryStep)))
   );
   thumbs.forEach((t) => t.addEventListener('click', () => show(Number(t.dataset.galleryGo))));
   // a click on the dark area around the picture closes it
-  galleryEl.querySelector('.gallery-stage')?.addEventListener('click', (e) => {
-    if (e.target === e.currentTarget) closeGallery();
+  const stage = galleryEl.querySelector<HTMLElement>('.gallery-stage');
+  stage?.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) close();
   });
 
   addEventListener('keydown', (e) => {
     if (!isOpen()) return;
-    if (e.key === 'Escape') closeGallery();
-    else if (e.key === 'ArrowRight') show(current + (rtl ? -1 : 1));
-    else if (e.key === 'ArrowLeft') show(current + (rtl ? 1 : -1));
+    if (e.key === 'Escape') close();
+    else if (n > 1 && e.key === 'ArrowRight') show(current + (galleryRtl ? -1 : 1));
+    else if (n > 1 && e.key === 'ArrowLeft') show(current + (galleryRtl ? 1 : -1));
   });
 
-  // swipe on phones
+  // swipe on phones (not on a video, where the finger drives the player)
   let startX = 0;
   let startY = 0;
-  const stage = galleryEl.querySelector<HTMLElement>('.gallery-stage');
   stage?.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
   stage?.addEventListener('touchend', (e) => {
+    if (n < 2 || (e.target as HTMLElement).tagName === 'VIDEO') return;
     const dx = e.changedTouches[0].clientX - startX;
     const dy = e.changedTouches[0].clientY - startY;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(current + ((dx < 0) !== rtl ? 1 : -1));
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(current + ((dx < 0) !== galleryRtl ? 1 : -1));
   }, { passive: true });
-}
+};
+galleryEls.forEach(setupGallery);
