@@ -195,11 +195,14 @@ function initEstimate() {
       if (nights > 120) return;
     }
     const rooms = Math.ceil(guests / GUESTS_PER_ROOM);
+    const solo = guests === 1; // owner, 2026-12-22: a guest travelling alone gets 10% off
+    const sum = Math.round(total * rooms * (solo ? 0.9 : 1));
     const fmt = new Intl.NumberFormat(lang);
     let text = (note.dataset.text || '')
-      .replace('{total}', fmt.format(total * rooms))
+      .replace('{total}', fmt.format(sum))
       .replace('{nights}', fmt.format(nights))
       .replace('{rooms}', fmt.format(rooms));
+    if (solo) text += ' ' + (note.dataset.solo || '');
     if (guests > rooms * 2) text += ' ' + (note.dataset.third || '');
     note.textContent = text;
     note.hidden = false;

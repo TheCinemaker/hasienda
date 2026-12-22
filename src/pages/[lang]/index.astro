@@ -707,7 +707,7 @@ const amenityIcons = [
             <label>{d.book.departure}<input name="departure" type="date" placeholder={d.book.datePlaceholder} required /></label>
           </div>
           <p class="avail" id="avail" role="status" aria-live="polite" data-ok={d.book.availOk} data-none={d.book.availNone} data-few={d.book.availFew} hidden></p>
-          <p class="estimate" id="estimate" aria-live="polite" data-rates={JSON.stringify(rates.periods)} data-text={d.book.estimate} data-third={d.book.estimateThird} hidden></p>
+          <p class="estimate" id="estimate" aria-live="polite" data-rates={JSON.stringify(rates.periods)} data-text={d.book.estimate} data-third={d.book.estimateThird} data-solo={d.book.estimateSolo} hidden></p>
           <label>{d.book.guests}<input name="guests" type="number" min="1" max="12" value="2" required /></label>
           <label class="check-row">
             <input type="checkbox" name="transfer" />

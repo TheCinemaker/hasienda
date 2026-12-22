@@ -70,7 +70,9 @@ export const backend = {
 
 // Room rates from the owner (2026-12-22): USD per room per night, 2 guests, breakfast included.
 // Each night is priced by the period it falls in (from/to inclusive, night of that date).
-// The price of a third guest was not given: the site says "ask us" instead of a number.
+// Owner, 2026-12-22: the rate is per room for 2 guests with breakfast; children stay free;
+// a guest travelling alone gets 10% off. The price of a third adult was not given:
+// the site says "ask us" instead of a number.
 export const rates = {
   currency: 'USD',
   periods: [
