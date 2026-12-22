@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import images from '../../generated/images.json';
 import { available, t, type Locale } from '../../i18n';
-import { backend, contact, coordsDisplay, mapUrl, partners } from '../../i18n/site';
+import { backend, contact, coordsDisplay, mapUrl, partners, rates } from '../../i18n/site';
 
 export function getStaticPaths() {
   return available.map((lang) => ({ params: { lang } }));
@@ -13,6 +13,14 @@ const lang = Astro.params.lang as Locale;
 const roomGallery = ((images as any).__roomGallery || []) as { name: string; width: number; height: number; widths: number[] }[];
 const optUrl = (name: string, w: number | string) => `/images/opt/${name}-${w}.webp`;
 const d = t(lang);
+// price list: periods still running when the site is built (the page also hides ended rows itself)
+const buildDay = new Date().toISOString().slice(0, 10);
+const ratePeriods = rates.periods.filter((p) => p.to >= buildDay);
+const rateMin = Math.min(...ratePeriods.map((p) => p.usd));
+const rateMax = Math.max(...ratePeriods.map((p) => p.usd));
+const rateDay = new Intl.DateTimeFormat(lang, { month: 'long', day: 'numeric', timeZone: 'UTC' });
+const fmtRateDay = (iso: string) => rateDay.format(new Date(iso + 'T00:00:00Z'));
+const rateYears = [...new Set(ratePeriods.map((p) => p.from.slice(0, 4)))];
 
 // buttons under each section of the travel information, by section index
 const sectionLinks: Record<number, (readonly [keyof typeof d.info.links, string])[]> = {
@@ -132,9 +140,13 @@ const amenityIcons = [
               <div class="suite-foot">
                 <p class="price">
                   <span>{d.rooms.rateLabel}</span>
-                  <strong>{d.rooms.rateBasis}</strong>
-                  <small>{d.rooms.rateInquiry}</small>
+                  <strong><bdi>{d.rooms.rateRange.replace('{min}', String(rateMin)).replace('{max}', String(rateMax))}</bdi></strong>
+                  <small>{d.rooms.rateBasis}. {d.rooms.rateInquiry}</small>
                 </p>
+                <a class="btn btn--photos" href="#rates">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M8 3v4M16 3v4M8 14h3M8 17h6"/></svg>
+                  <span>{d.rooms.ratesBtn}</span>
+                </a>
                 {roomGallery.length > 0 && (
                   <button type="button" class="btn btn--photos" data-gallery-open>
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg>
@@ -575,6 +587,48 @@ const amenityIcons = [
     </div>
   )}
 
+  <div class="sheet-modal rates-modal" id="rates-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="rates-modal-title" aria-hidden="true" inert>
+    <div class="sheet-backdrop" data-close-modal></div>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <div class="sheet-brand">
+          <img src="/images/opt/logo-192.png" alt="" width="38" height="38" />
+          <div>
+            <p class="sheet-eyebrow">Aurora Hacienda Zanzibar · Nungwi</p>
+            <h2 id="rates-modal-title">{d.rooms.ratesTitle}</h2>
+          </div>
+        </div>
+        <button type="button" class="sheet-close" data-close-modal aria-label={d.nav.close}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body" data-lenis-prevent>
+        <p class="info-intro">{d.rooms.ratesIntro}</p>
+        {rateYears.map((year) => (
+          <div class="rates-year">
+            <h3 class="menu-sec-title">{year}</h3>
+            <table class="rates-table">
+              <thead><tr><th scope="col">{d.rooms.ratesPeriod}</th><th scope="col">{d.rooms.ratesPrice}</th></tr></thead>
+              <tbody>
+                {ratePeriods.filter((p) => p.from.startsWith(year)).map((p) => (
+                  <tr data-to={p.to}><td>{fmtRateDay(p.from)} – {fmtRateDay(p.to)}</td><td><bdi dir="ltr">{p.usd} USD</bdi></td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+        <p class="info-checked">{d.rooms.rateInquiry} {d.book.stayNote}</p>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="sheet-back" data-close-modal>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          {d.dining.back}
+        </button>
+        <a class="btn btn--gold" href="#book"><span>{d.rooms.request}</span></a>
+      </div>
+    </div>
+  </div>
+
   <div class="sheet-modal book-modal" id="book-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="book-modal-title" aria-hidden="true" inert>
     <div class="sheet-backdrop" data-close-modal></div>
     <div class="sheet-card">
@@ -619,6 +673,7 @@ const amenityIcons = [
             <label>{d.book.departure}<input name="departure" type="date" placeholder={d.book.datePlaceholder} required /></label>
           </div>
           <p class="avail" id="avail" role="status" aria-live="polite" data-ok={d.book.availOk} data-none={d.book.availNone} data-few={d.book.availFew} hidden></p>
+          <p class="estimate" id="estimate" aria-live="polite" data-rates={JSON.stringify(rates.periods)} data-text={d.book.estimate} data-third={d.book.estimateThird} hidden></p>
           <label>{d.book.guests}<input name="guests" type="number" min="1" max="12" value="2" required /></label>
           <label class="check-row">
             <input type="checkbox" name="transfer" />

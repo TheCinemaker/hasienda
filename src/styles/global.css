@@ -2722,6 +2722,18 @@ html[lang='ar'] .doc-facts dt, html[lang='ar'] .doc-brand b, html[lang='ar'] .do
   .book-actions { grid-template-columns: auto 1fr; }
 }
 
+/* ---------- price list (sheet) and estimate in the inquiry form ---------- */
+.rates-year + .rates-year { margin-top: 22px; }
+.rates-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.rates-table th { text-align: start; font-weight: 400; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-bright); padding: 0 0 8px; border-bottom: 1px solid var(--gold-line); }
+.rates-table th:last-child, .rates-table td:last-child { text-align: end; white-space: nowrap; }
+.rates-table td { padding: 11px 0; border-bottom: 1px solid rgba(212, 176, 117, 0.16); color: var(--ivory); }
+.rates-table td:last-child { color: var(--gold-bright); font-size: 1.05rem; padding-inline-start: 16px; }
+.rates-modal .sheet-foot { display: grid; grid-template-columns: auto 1fr; gap: 10px; }
+.rates-modal .sheet-foot .sheet-back { width: auto; padding-inline: 20px; }
+.rates-modal .sheet-foot .btn { justify-content: center; }
+.book-modal form > .estimate { grid-column: 1 / -1; margin: 0; padding: 12px 16px; border-inline-start: 3px solid var(--gold-bright); background: rgba(212, 176, 117, 0.08); color: var(--ivory); font-size: .92rem; line-height: 1.5; }
+
 /* ---------- "this is NOT a booking, only an inquiry" (booking sheet + thank-you screen) ---------- */
 .not-booking { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 14px 16px; border: 1px solid var(--clay); border-inline-start-width: 4px; background: rgba(168, 84, 50, 0.16); color: #fff; font-size: .95rem; line-height: 1.5; text-align: start; }
 .not-booking strong { font-weight: 500; }

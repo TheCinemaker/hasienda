@@ -67,3 +67,26 @@ export const backend = {
   url: 'https://gzduwmudefsxzbwqsfez.supabase.co', // the hotel's own Supabase project
   anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6ZHV3bXVkZWZzeHpid3FzZmV6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MDA3NzEsImV4cCI6MjExMjM3Njc3MX0.xfV4q0GuzVWRYH7IxcnaVUcRCMIgB-OopSjwF60UxkQ', // public "anon" key (role anon, safe to publish; the data is protected by database rules)
 };
+
+// Room rates from the owner (2026-12-22): USD per room per night, 2 guests, breakfast included.
+// Each night is priced by the period it falls in (from/to inclusive, night of that date).
+// The price of a third guest was not given: the site says "ask us" instead of a number.
+export const rates = {
+  currency: 'USD',
+  periods: [
+    { from: '2026-12-01', to: '2026-12-23', usd: 100 },
+    { from: '2026-12-24', to: '2026-12-31', usd: 130 },
+    { from: '2027-01-01', to: '2027-01-04', usd: 130 },
+    { from: '2027-01-05', to: '2027-01-15', usd: 120 },
+    { from: '2027-01-16', to: '2027-01-31', usd: 110 },
+    { from: '2027-02-01', to: '2027-03-31', usd: 100 },
+    { from: '2027-04-01', to: '2027-06-30', usd: 80 },
+    { from: '2027-07-01', to: '2027-07-31', usd: 95 },
+    { from: '2027-08-01', to: '2027-08-31', usd: 110 },
+    { from: '2027-09-01', to: '2027-09-30', usd: 100 },
+    { from: '2027-10-01', to: '2027-10-31', usd: 100 },
+    { from: '2027-11-01', to: '2027-11-30', usd: 100 },
+    { from: '2027-12-01', to: '2027-12-23', usd: 100 },
+    { from: '2027-12-24', to: '2027-12-31', usd: 140 },
+  ],
+};

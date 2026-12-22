@@ -159,3 +159,59 @@ function initAvailabilityNote() {
   // filled in from the hero bar or a shared link: check as soon as the sheet opens
   new MutationObserver(() => void update()).observe(document.getElementById('book-modal')!, { attributes: true, attributeFilter: ['class'] });
 }
+
+/* ---------- estimated price in the inquiry form (from the owner's price list; no server needed) ---------- */
+function initEstimate() {
+  const note = document.getElementById('estimate');
+  if (!bookForm || !note) return;
+  let periods: { from: string; to: string; usd: number }[] = [];
+  try {
+    periods = JSON.parse(note.dataset.rates || '[]');
+  } catch {
+    return;
+  }
+  const fields = bookForm.elements as any;
+  const lang = document.documentElement.lang || 'en';
+  const nextDay = (iso: string) => {
+    const d = new Date(iso + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() + 1);
+    return d.toISOString().slice(0, 10);
+  };
+
+  const update = () => {
+    const arrival = fields.arrival.value as string;
+    const departure = fields.departure.value as string;
+    const guests = Math.max(1, Number(fields.guests?.value) || 2);
+    note.hidden = true;
+    if (!arrival || !departure || departure <= arrival) return;
+    let total = 0;
+    let nights = 0;
+    // each night costs the rate of the period that night falls in
+    for (let day = arrival; day < departure; day = nextDay(day)) {
+      const p = periods.find((x) => x.from <= day && day <= x.to);
+      if (!p) return; // outside the published price list: no guess
+      total += p.usd;
+      nights++;
+      if (nights > 120) return;
+    }
+    const rooms = Math.ceil(guests / GUESTS_PER_ROOM);
+    const fmt = new Intl.NumberFormat(lang);
+    let text = (note.dataset.text || '')
+      .replace('{total}', fmt.format(total * rooms))
+      .replace('{nights}', fmt.format(nights))
+      .replace('{rooms}', fmt.format(rooms));
+    if (guests > rooms * 2) text += ' ' + (note.dataset.third || '');
+    note.textContent = text;
+    note.hidden = false;
+  };
+
+  bookForm.addEventListener('change', (e) => {
+    const name = (e.target as HTMLInputElement).name;
+    if (name === 'arrival' || name === 'departure' || name === 'guests') update();
+  });
+  bookForm.addEventListener('input', (e) => {
+    if ((e.target as HTMLInputElement).name === 'guests') update();
+  });
+  new MutationObserver(update).observe(document.getElementById('book-modal')!, { attributes: true, attributeFilter: ['class'] });
+}
+initEstimate();

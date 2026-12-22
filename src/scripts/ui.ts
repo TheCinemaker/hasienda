@@ -56,10 +56,10 @@ document.addEventListener('click', (e) => {
   const a = (e.target as HTMLElement).closest('a[href^="#"]') as HTMLAnchorElement | null;
   if (!a || a.getAttribute('href') === '#') return;
   const id = a.getAttribute('href')!;
-  if (id === '#book' || id === '#info') {
-    // booking and travel information open on top of the page, wherever the visitor is
+  if (id === '#book' || id === '#info' || id === '#rates') {
+    // booking, travel information and the price list open on top of the page, wherever the visitor is
     e.preventDefault();
-    openSheet(id === '#book' ? bookModal : infoModal, a);
+    openSheet(id === '#book' ? bookModal : id === '#rates' ? ratesModal : infoModal, a);
     return;
   }
   if (document.querySelector(id)) {
@@ -131,6 +131,17 @@ type Sheet = HTMLElement & { inert: boolean };
 const diningModal = document.getElementById('dining-modal') as Sheet | null;
 const bookModal = document.getElementById('book-modal') as Sheet | null;
 const infoModal = document.getElementById('info-modal') as Sheet | null;
+const ratesModal = document.getElementById('rates-modal') as Sheet | null;
+// the price list hides periods that have already ended (the page may be older than today)
+{
+  const today = new Date().toISOString().slice(0, 10);
+  ratesModal?.querySelectorAll<HTMLElement>('tr[data-to]').forEach((row) => {
+    if ((row.dataset.to || '') < today) row.hidden = true;
+  });
+  ratesModal?.querySelectorAll<HTMLElement>('.rates-year').forEach((y) => {
+    if (!y.querySelector('tr[data-to]:not([hidden])')) y.hidden = true;
+  });
+}
 let sheetTrigger: HTMLElement | null = null;
 let returnTo: Sheet | null = null;
 
